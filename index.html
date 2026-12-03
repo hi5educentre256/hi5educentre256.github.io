@@ -2209,9 +2209,19 @@ html += `
   .catch(error => showBrowseError(error.message || "Please try again."));
 }
 /* PDF VIEW */
+function hi5InlinePdfUrl(url){
+  try{
+    const parsed=new URL(url,window.location.href);
+    if(parsed.hostname==="raw.githubusercontent.com" && parsed.pathname.startsWith("/hi5educentre256/hi5educentre256.github.io/main/")){
+      const filePath=parsed.pathname.replace("/hi5educentre256/hi5educentre256.github.io/main/","");
+      return "https://hi5educentre256.github.io/"+filePath.split("/").map(encodeURIComponent).join("/");
+    }
+    return url;
+  }catch(e){return url;}
+}
 function viewPDF(url, name = "unknown"){
   gtag('event', 'view_pdf', { file_name: name });
-  window.open(url, "_blank", "noopener");
+  window.open(hi5InlinePdfUrl(url), "_blank", "noopener");
 }
 
 function openFile(url){
