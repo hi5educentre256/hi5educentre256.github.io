@@ -103,8 +103,8 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
               <div class="field"><label for="materialClass">Class / section</label><input id="materialClass" required placeholder="e.g. P1, Baby, S1 or Degree"></div>
               <div class="field"><label for="materialCategory">Resource category</label><select id="materialCategory" required><option>Lesson Notes</option><option>Past Papers</option><option>Textbooks</option><option>Schemes of Work</option><option>Other Resources</option></select></div>
               <div class="field"><label for="materialSubject">Subject</label><input id="materialSubject" required placeholder="e.g. Mathematics"></div>
-              <div class="field"><label for="materialTitle">Material title</label><input id="materialTitle" required maxlength="120" placeholder="e.g. P1 Mathematics Book 1"></div>
-              <div class="field"><label for="materialFile">Choose file</label><input id="materialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" required></div>
+              <div class="field"><label for="materialTitle">Material title</label><input id="materialTitle" maxlength="120" placeholder="Optional title / common prefix"></div>
+              <div class="field"><label for="materialFile">Choose files</label><input id="materialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" multiple required></div>
               <p class="upload-help">Maximum file size: 50 MB. Supported files include PDF, Word, PowerPoint, Excel and images.</p>
               <button id="uploadMaterialBtn" class="btn btn-primary" type="submit">Upload material</button>
               <div id="materialNotice" class="notice" role="status"></div>
@@ -450,53 +450,79 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     clearNotice("materialNotice");
     const folder = materialFolder();
     const selectedLevel = $("materialLevel").value;
-    const selectedClass = $("materialClass").value;
-    const selectedSubject = $("materialSubject").value;
+    const selectedClass = $("materialClass").value.trim();
+    const selectedSubject = $("materialSubject").value.trim();
     const selectedCategory = $("materialCategory").value;
-    const file = $("materialFile").files[0];
-    const title = $("materialTitle").value.trim();
-    if (!folder || !title || !file) {
-      showNotice("materialNotice", "Please complete the class, subject, title and file fields.", "error");
+    const files = Array.from($("materialFile").files || []);
+    const titlePrefix = $("materialTitle").value.trim();
+
+    if (!folder || !selectedClass || !selectedSubject || !files.length) {
+      showNotice("materialNotice", "Please complete the class, subject and choose at least one file.", "error");
       return;
     }
-    if (file.size > 50 * 1024 * 1024) {
-      showNotice("materialNotice", "This file is larger than 50 MB. Please choose a smaller file.", "error");
+    const oversized = files.filter(file => file.size > 50 * 1024 * 1024);
+    if (oversized.length) {
+      showNotice("materialNotice", "These files exceed the 50 MB limit: " + oversized.map(file => file.name).join(", "), "error");
       return;
     }
-    const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-    const titleSlug = safeFolderPart(title) || "learning-material";
-    const uniqueName = Date.now() + "-" + titleSlug + (extension ? "." + extension : "");
-    const path = folder + "/" + uniqueName;
+
     const button = $("uploadMaterialBtn");
     button.disabled = true;
-    button.textContent = "Uploading…";
-    const { error } = await client.storage.from("learning-materials").upload(path, file, {
-      cacheControl: "3600",
-      upsert: false,
-      contentType: file.type || "application/octet-stream"
-    });
-    button.disabled = false;
-    button.textContent = "Upload material";
-    if (error) {
-      showNotice("materialNotice", error.message, "error");
-      return;
+    const successful = [];
+    const failed = [];
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        button.textContent = "Uploading " + (i + 1) + " of " + files.length + "…";
+        const originalName = file.name.replace(/\\.[^.]+$/, "").trim();
+        const title = titlePrefix
+          ? (files.length === 1 ? titlePrefix : titlePrefix + " - " + originalName)
+          : originalName || file.name;
+        const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+        const titleSlug = safeFolderPart(title) || "learning-material";
+        const uniqueName = Date.now() + "-" + i + "-" + Math.random().toString(36).slice(2, 8) + "-" + titleSlug + (extension ? "." + extension : "");
+        const path = folder + "/" + uniqueName;
+
+        const { error: uploadError } = await client.storage.from("learning-materials").upload(path, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type || "application/octet-stream"
+        });
+        if (uploadError) {
+          failed.push(file.name + ": " + uploadError.message);
+          continue;
+        }
+
+        const { error: metadataError } = await client.from("learning_materials").insert({
+          title, level: selectedLevel, class_name: selectedClass, category: selectedCategory,
+          subject: selectedSubject, file_path: path, is_published: true
+        });
+        if (metadataError) {
+          await client.storage.from("learning-materials").remove([path]);
+          failed.push(file.name + ": " + metadataError.message);
+          continue;
+        }
+        successful.push(file.name);
+      }
+    } catch (error) {
+      failed.push("Upload process: " + (error.message || "Unexpected error"));
+    } finally {
+      button.disabled = false;
+      button.textContent = "Upload material";
     }
-    $("materialUploadForm").reset();
-    $("materialLevel").value = selectedLevel;
-    $("materialClass").value = selectedClass;
-    $("materialSubject").value = selectedSubject;
-    $("materialCategory").value = selectedCategory;
-    const { error: metadataError } = await client.from("learning_materials").insert({
-      title, level: selectedLevel, class_name: selectedClass.trim(), category: selectedCategory,
-      subject: selectedSubject.trim(), file_path: path, is_published: true
-    });
-    if (metadataError) {
-      await client.storage.from("learning-materials").remove([path]);
-      showNotice("materialNotice", "The file upload could not be registered: " + metadataError.message, "error");
-      return;
+
+    if (successful.length) {
+      $("materialFile").value = "";
+      $("materialTitle").value = "";
+      await refreshMaterials();
     }
-    showNotice("materialNotice", "Material uploaded and published successfully.", "success");
-    await refreshMaterials();
+    if (failed.length && successful.length) {
+      showNotice("materialNotice", successful.length + " file(s) uploaded. " + failed.length + " failed: " + failed.join(" | "), "error");
+    } else if (failed.length) {
+      showNotice("materialNotice", "No files were uploaded. " + failed.join(" | "), "error");
+    } else {
+      showNotice("materialNotice", successful.length + " file(s) uploaded and published successfully.", "success");
+    }
   });
   $("refreshMaterialsBtn").addEventListener("click", refreshMaterials);
   ["materialLevel", "materialClass", "materialCategory", "materialSubject"].forEach(id => {
