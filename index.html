@@ -2822,36 +2822,31 @@ window.addEventListener("message",function(event){
 </script>
 <script>
 (function(){
- const STORAGE_KEY='hi5_pwa_installed_v1';
  let deferredPrompt=null,statusTimer=null;
  const btn=document.getElementById('installHi5'),help=document.getElementById('installHelp'),status=document.getElementById('installStatus');
  if(!btn)return;
- function storedInstalled(){try{return localStorage.getItem(STORAGE_KEY)==='yes';}catch(e){return false;}}
- function rememberInstalled(){try{localStorage.setItem(STORAGE_KEY,'yes');}catch(e){}}
  function hideAllInstallUI(){btn.style.display='none';if(help)help.style.display='none';if(status){status.classList.remove('show');status.textContent='';}}
  function hideStatus(){if(status){status.classList.remove('show');status.textContent='';}if(statusTimer){clearTimeout(statusTimer);statusTimer=null;}}
  function tell(message,success,duration){if(!status)return;hideStatus();status.textContent=message;status.classList.toggle('success',!!success);status.classList.add('show');statusTimer=setTimeout(hideStatus,duration||4500);}
  function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}
- function isInstalled(){return storedInstalled()||isStandalone();}
- if(isStandalone())rememberInstalled();
- if(isInstalled()){hideAllInstallUI();}
+ if(isStandalone()){hideAllInstallUI();}
  else{btn.style.display='flex';}
  window.addEventListener('beforeinstallprompt',function(event){
-  if(isInstalled()){event.preventDefault();hideAllInstallUI();return;}
+  if(isStandalone()){event.preventDefault();hideAllInstallUI();return;}
   event.preventDefault();deferredPrompt=event;btn.textContent='Install Hi5 App';btn.style.display='flex';if(help)help.style.display='none';hideStatus();
  });
  btn.addEventListener('click',async function(){
-  if(isInstalled()){hideAllInstallUI();return;}
+  if(isStandalone()){hideAllInstallUI();return;}
   if(deferredPrompt){
    const promptEvent=deferredPrompt;deferredPrompt=null;if(help)help.style.display='none';
    tell('Choose Install in the prompt to add Hi5 to your phone.',false,5000);
    try{await promptEvent.prompt();const choice=await promptEvent.userChoice;
-    if(choice&&choice.outcome==='accepted'){rememberInstalled();hideAllInstallUI();tell('Hi5 is being installed. You can open it from your home screen.',true,4000);}
+    if(choice&&choice.outcome==='accepted'){tell('Hi5 installation was accepted. Check your app list or home screen.',true,4500);}
     else{tell('Installation was cancelled. You can try again whenever you are ready.',false,4500);btn.textContent='Install Hi5 App';btn.style.display='flex';}
    }catch(error){tell('To install Hi5, use your browser menu and choose Install app.',false,5500);}
   }else if(help){hideStatus();help.style.display=help.style.display==='block'?'none':'block';}
  });
- window.addEventListener('appinstalled',function(){rememberInstalled();hideAllInstallUI();});
+ window.addEventListener('appinstalled',function(){hideAllInstallUI();});
  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').then(function(registration){return registration.update().catch(function(){});}).catch(function(error){console.error('Hi5 app setup:',error);});});}
 })();</script>
 <script>(function(){const b=document.getElementById('hi5ThemeToggle');if(!b)return;function set(t){document.documentElement.classList.toggle('dark',t==='dark');b.textContent=t==='dark'?'🌚':'🌙';const label=t==='dark'?'Switch to light theme':'Switch to dark theme';b.setAttribute('aria-label',label);b.title=label;try{localStorage.setItem('hi5-theme',t)}catch(e){}}set(document.documentElement.classList.contains('dark')?'dark':'light');b.onclick=()=>set(document.documentElement.classList.contains('dark')?'light':'dark')})();</script><script id="hi5-learners-submit-script">
