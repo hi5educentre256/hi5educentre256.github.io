@@ -37,6 +37,15 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
 .file-row a{font-size:11px;color:var(--blue);font-weight:700;text-decoration:none}
 .upload-help{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0}
 @media(max-width:760px){.upload-layout{grid-template-columns:1fr}}
+
+.preview-panel{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:13px;background:#f8fbff}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.preview-head strong{font-size:13px;color:var(--navy)}
+.preview-frame{width:100%;height: min(68vh,680px);min-height:360px;border:1px solid #dbe4ee;border-radius:9px;background:#fff}
+.preview-image{display:block;max-width:100%;max-height:68vh;margin:auto;object-fit:contain;border-radius:8px}
+.preview-message{padding:24px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;background:#fff;border:1px dashed #cbd6e2;border-radius:9px}
+.preview-select{max-width:100%;padding:9px;border:1px solid #d8e1eb;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -105,6 +114,10 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
               <div class="field"><label for="materialSubject">Subject</label><input id="materialSubject" required placeholder="e.g. Mathematics"></div>
               <div class="field"><label for="materialTitle">Material title</label><input id="materialTitle" maxlength="120" placeholder="Optional title / common prefix"></div>
               <div class="field"><label for="materialFile">Choose files</label><input id="materialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" multiple required></div>
+              <div id="materialPreviewPanel" class="preview-panel hidden">
+                <div class="preview-head"><strong>Preview selected file before upload</strong><select id="materialPreviewSelect" class="preview-select" aria-label="Choose a file to preview"></select></div>
+                <div id="materialPreviewContent" class="preview-message">Choose a file to preview it here.</div>
+              </div>
               <p class="upload-help">Maximum file size: 50 MB. Supported files include PDF, Word, PowerPoint, Excel and images.</p>
               <button id="uploadMaterialBtn" class="btn btn-primary" type="submit">Upload material</button>
               <div id="materialNotice" class="notice" role="status"></div>
@@ -445,6 +458,49 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
       });
     });
   }
+
+  let materialPreviewUrl = "";
+  function clearMaterialPreviewUrl() {
+    if (materialPreviewUrl) URL.revokeObjectURL(materialPreviewUrl);
+    materialPreviewUrl = "";
+  }
+  function renderMaterialPreview() {
+    const files = Array.from($("materialFile").files || []);
+    const panel = $("materialPreviewPanel");
+    const selector = $("materialPreviewSelect");
+    const content = $("materialPreviewContent");
+    if (!files.length) {
+      clearMaterialPreviewUrl();
+      panel.classList.add("hidden");
+      selector.innerHTML = "";
+      content.innerHTML = "";
+      return;
+    }
+    panel.classList.remove("hidden");
+    const previousIndex = Number(selector.value || 0);
+    selector.innerHTML = files.map((file, index) =>
+      '<option value="' + index + '">' + escapeHtml(file.name) + '</option>'
+    ).join("");
+    selector.value = String(Math.min(previousIndex, files.length - 1));
+    const file = files[Number(selector.value)] || files[0];
+    clearMaterialPreviewUrl();
+    materialPreviewUrl = URL.createObjectURL(file);
+    const type = (file.type || "").toLowerCase();
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (type === "application/pdf" || extension === "pdf") {
+      content.innerHTML = '<iframe class="preview-frame" title="PDF preview" src="' + materialPreviewUrl + '#toolbar=1&navpanes=0"></iframe>';
+    } else if (type.startsWith("image/") || ["jpg","jpeg","png","webp"].includes(extension)) {
+      content.innerHTML = '<img class="preview-image" alt="Selected image preview" src="' + materialPreviewUrl + '">';
+    } else {
+      content.innerHTML = '<div class="preview-message"><strong>' + escapeHtml(file.name) + '</strong><br>Preview for Word, PowerPoint and Excel files is not built into most mobile browsers.<br><br>You can still upload this file, or open it with a compatible app on your device before uploading.</div>';
+    }
+  }
+  $("materialFile").addEventListener("change", () => {
+    $("materialPreviewSelect").value = "0";
+    renderMaterialPreview();
+  });
+  $("materialPreviewSelect").addEventListener("change", renderMaterialPreview);
+
   $("materialUploadForm").addEventListener("submit", async event => {
     event.preventDefault();
     clearNotice("materialNotice");
