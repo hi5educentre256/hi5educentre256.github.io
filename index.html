@@ -737,7 +737,7 @@ html.dark .about-footer{background:linear-gradient(115deg,#06172b,#102f42);color
 
 /* HI5 WEB APP INSTALL BUTTON */
 .install-app{position:fixed;left:16px;bottom:16px;z-index:9998;border:0;border-radius:24px;padding:12px 16px;background:#102b4e;color:#fff;font-weight:700;font-size:13px;box-shadow:0 5px 18px #102b4e55;cursor:pointer;display:block;min-height:44px;touch-action:manipulation}
-.install-help{position:fixed;left:16px;bottom:72px;z-index:10001;width:min(290px,calc(100vw - 32px));padding:14px;background:#fff;color:#243449;border-radius:12px;box-shadow:0 10px 30px #102b4e35;display:none;font-size:13px;line-height:1.5}
+.install-status{position:fixed;left:16px;bottom:76px;z-index:10002;max-width:min(340px,calc(100vw - 32px));padding:12px 15px;border-radius:12px;background:#102b4e;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px #102b4e40;display:none}.install-status.show{display:block}.install-status.success{background:#126b49}.install-help{position:fixed;left:16px;bottom:72px;z-index:10001;width:min(290px,calc(100vw - 32px));padding:14px;background:#fff;color:#243449;border-radius:12px;box-shadow:0 10px 30px #102b4e35;display:none;font-size:13px;line-height:1.5}
 .install-help button{float:right;border:0;background:none;font-size:18px;cursor:pointer}
 .hi5-theme-toggle{position:absolute;right:clamp(16px,3vw,36px);top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:21px;display:grid;place-items:center;cursor:pointer;z-index:20;box-shadow:0 3px 10px rgba(0,0,0,.15)}html.dark{color-scheme:dark}html.dark body{background:#0b1220!important;color:#e5edf7!important}html.dark .topbar{background:linear-gradient(110deg,#111827,#1e3a5f)!important}html.dark .sidebar{background:#111c2c!important;color:#e5edf7!important}html.dark .sidebar a{color:#dbeafe!important}html.dark .card,html.dark .folder-card,html.dark .counter-card,html.dark .dashboard-card,html.dark .intro,html.dark .resource-card{background:linear-gradient(145deg,#182538,#111c2c)!important;color:#e5edf7!important;border-color:#36506c!important}html.dark .card p,html.dark .card small,html.dark .folder-card p,html.dark .counter-card p{color:#aebed0!important}html.dark .section-heading,html.dark h1,html.dark h2,html.dark h3{color:#f3f7fc!important}html.dark input,html.dark select{background:#111c2c!important;color:#f3f7fc!important;border-color:#40556e!important}html.dark .footer{background:#0b1220!important;color:#aebed0!important;border-color:#26384d!important}@media(max-width:640px){.hi5-theme-toggle{right:12px;width:40px;height:40px}}
 
@@ -2541,6 +2541,7 @@ function loadFileIndex(){
 
 
 <button id="installHi5" class="install-app" type="button">＋ Install Hi5 App</button>
+<div id="installStatus" class="install-status" role="status" aria-live="polite"></div>
 <div id="installHelp" class="install-help"><button type="button" onclick="document.getElementById('installHelp').style.display='none'">×</button><strong>Install Hi5 Education Centre</strong><p><b>Android:</b> Open Hi5 in Chrome and tap <b>Install app</b>. If prompted, choose <b>Install</b>.</p><p><b>iPhone:</b> Open Hi5 in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</p><p>The installed Hi5 app opens directly from your phone screen.</p></div>
 <!-- COMPACT WHATSAPP CHAT -->
 <button class="wa-float" type="button" onclick="openWA()" aria-label="Chat with Hi5 on WhatsApp">
@@ -2821,13 +2822,76 @@ window.addEventListener("message",function(event){
 </script>
 <script>
 (function(){
- let deferredPrompt=null;const btn=document.getElementById('installHi5'),help=document.getElementById('installHelp');if(!btn)return;
- const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- if(!isStandalone){btn.style.display='block';}
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;btn.textContent='＋ Install Hi5 App';btn.style.display='block';});
- btn.addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btn.style.display='none';}else{help.style.display=help.style.display==='block'?'none':'block';}});
- window.addEventListener('appinstalled',function(){btn.style.display='none';help.style.display='none';});
- if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(err){console.log('Hi5 app setup:',err);});});}
+ let deferredPrompt=null;
+ const btn=document.getElementById('installHi5');
+ const help=document.getElementById('installHelp');
+ const status=document.getElementById('installStatus');
+ if(!btn)return;
+ function tell(message,success){
+  if(!status)return;
+  status.textContent=message;
+  status.classList.toggle('success',!!success);
+  status.classList.add('show');
+ }
+ function isInstalled(){
+  return window.matchMedia('(display-mode: standalone)').matches ||
+   window.matchMedia('(display-mode: fullscreen)').matches ||
+   window.navigator.standalone===true;
+ }
+ if(isInstalled()){
+  btn.style.display='none';
+  tell('Hi5 Education Centre is already installed on this device.',true);
+ }else{
+  btn.style.display='block';
+ }
+ window.addEventListener('beforeinstallprompt',function(event){
+  event.preventDefault();
+  deferredPrompt=event;
+  btn.textContent='＋ Install Hi5 App';
+  btn.style.display='block';
+  if(help)help.style.display='none';
+ });
+ btn.addEventListener('click',async function(){
+  if(deferredPrompt){
+   const promptEvent=deferredPrompt;
+   deferredPrompt=null;
+   tell('Installation prompt opened. Please choose Install to add Hi5 to your phone.',false);
+   try{
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    if(choice&&choice.outcome==='accepted'){
+     tell('Hi5 installation accepted. Your phone is installing the app…',true);
+     btn.textContent='Installing Hi5…';
+     btn.disabled=true;
+    }else{
+     tell('Installation was cancelled. Hi5 is still available here; tap Install Hi5 App whenever you are ready.',false);
+     btn.textContent='＋ Install Hi5 App';
+     btn.style.display='block';
+     btn.disabled=false;
+    }
+   }catch(error){
+    tell('The installation prompt could not open. Use your browser menu and choose Install app or Add to Home screen.',false);
+    btn.textContent='＋ Install Hi5 App';
+    btn.disabled=false;
+   }
+  }else{
+   if(help)help.style.display=help.style.display==='block'?'none':'block';
+   tell('If no Install prompt appears, open this website in Chrome and use the browser menu → Install app. On iPhone, use Safari → Share → Add to Home Screen.',false);
+  }
+ });
+ window.addEventListener('appinstalled',function(){
+  btn.style.display='none';
+  btn.disabled=false;
+  if(help)help.style.display='none';
+  tell('Hi5 Education Centre has been installed successfully. Find it on your phone’s home screen or app list.',true);
+ });
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+   navigator.serviceWorker.register('/service-worker.js')
+    .then(function(registration){return registration.update().catch(function(){});})
+    .catch(function(error){console.error('Hi5 app setup:',error);tell('Hi5 can still be used in your browser, but app installation setup did not finish. Refresh the page and try again.',false);});
+  });
+ }
 })();
 </script>
 <script>(function(){const b=document.getElementById('hi5ThemeToggle');if(!b)return;function set(t){document.documentElement.classList.toggle('dark',t==='dark');b.textContent=t==='dark'?'🌚':'🌙';const label=t==='dark'?'Switch to light theme':'Switch to dark theme';b.setAttribute('aria-label',label);b.title=label;try{localStorage.setItem('hi5-theme',t)}catch(e){}}set(document.documentElement.classList.contains('dark')?'dark':'light');b.onclick=()=>set(document.documentElement.classList.contains('dark')?'light':'dark')})();</script><script id="hi5-learners-submit-script">
