@@ -736,7 +736,7 @@ html.dark .about-footer{background:linear-gradient(115deg,#06172b,#102f42);color
 @media(max-width:600px){.hi5-radio-heading{align-items:flex-start}.hi5-radio-icon{width:44px;height:44px;flex-basis:44px;font-size:25px}.hi5-radio-card{padding:13px}}
 
 /* HI5 WEB APP INSTALL BUTTON */
-.install-app{position:fixed;left:16px;bottom:16px;z-index:9998;border:0;border-radius:24px;padding:12px 16px;background:#102b4e;color:#fff;font-weight:700;font-size:13px;box-shadow:0 5px 18px #102b4e55;cursor:pointer;display:block;min-height:44px;touch-action:manipulation}
+.install-app{position:fixed;left:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 21px 0 16px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:linear-gradient(135deg,#123d70 0%,#087c83 100%);color:#fff;font-family:inherit;font-size:13px;font-weight:750;letter-spacing:.15px;box-shadow:0 9px 24px rgba(11,44,78,.28),inset 0 1px 0 rgba(255,255,255,.18);cursor:pointer;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.install-app:before{content:'↓';display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:rgba(255,255,255,.17);font-size:21px;font-weight:500;line-height:1}.install-app:after{content:' ';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.install-app:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,44,78,.34)}.install-app:active{transform:scale(.98)}.install-app:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}@media(max-width:640px){.install-app{left:12px;bottom:12px;min-height:46px;padding:0 17px 0 12px;font-size:12px;border-radius:14px}}
 .install-status{position:fixed;left:16px;bottom:76px;z-index:10002;max-width:min(340px,calc(100vw - 32px));padding:12px 15px;border-radius:12px;background:#102b4e;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px #102b4e40;display:none}.install-status.show{display:block}.install-status.success{background:#126b49}.install-help{position:fixed;left:16px;bottom:72px;z-index:10001;width:min(290px,calc(100vw - 32px));padding:14px;background:#fff;color:#243449;border-radius:12px;box-shadow:0 10px 30px #102b4e35;display:none;font-size:13px;line-height:1.5}
 .install-help button.install-help-close{position:absolute;right:8px;top:7px;float:none;width:34px;height:34px;border:0;border-radius:50%;background:#edf2f7;color:#26384d;font-size:24px;line-height:1;cursor:pointer}.install-help strong{display:block;padding-right:38px;margin:2px 0 10px;font-size:14px}.install-help p{margin:8px 0}
 .hi5-theme-toggle{position:absolute;right:clamp(16px,3vw,36px);top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:21px;display:grid;place-items:center;cursor:pointer;z-index:20;box-shadow:0 3px 10px rgba(0,0,0,.15)}html.dark{color-scheme:dark}html.dark body{background:#0b1220!important;color:#e5edf7!important}html.dark .topbar{background:linear-gradient(110deg,#111827,#1e3a5f)!important}html.dark .sidebar{background:#111c2c!important;color:#e5edf7!important}html.dark .sidebar a{color:#dbeafe!important}html.dark .card,html.dark .folder-card,html.dark .counter-card,html.dark .dashboard-card,html.dark .intro,html.dark .resource-card{background:linear-gradient(145deg,#182538,#111c2c)!important;color:#e5edf7!important;border-color:#36506c!important}html.dark .card p,html.dark .card small,html.dark .folder-card p,html.dark .counter-card p{color:#aebed0!important}html.dark .section-heading,html.dark h1,html.dark h2,html.dark h3{color:#f3f7fc!important}html.dark input,html.dark select{background:#111c2c!important;color:#f3f7fc!important;border-color:#40556e!important}html.dark .footer{background:#0b1220!important;color:#aebed0!important;border-color:#26384d!important}@media(max-width:640px){.hi5-theme-toggle{right:12px;width:40px;height:40px}}
@@ -2822,26 +2822,36 @@ window.addEventListener("message",function(event){
 </script>
 <script>
 (function(){
+ const STORAGE_KEY='hi5_pwa_installed_v1';
  let deferredPrompt=null,statusTimer=null;
  const btn=document.getElementById('installHi5'),help=document.getElementById('installHelp'),status=document.getElementById('installStatus');
  if(!btn)return;
+ function storedInstalled(){try{return localStorage.getItem(STORAGE_KEY)==='yes';}catch(e){return false;}}
+ function rememberInstalled(){try{localStorage.setItem(STORAGE_KEY,'yes');}catch(e){}}
+ function hideAllInstallUI(){btn.style.display='none';if(help)help.style.display='none';if(status){status.classList.remove('show');status.textContent='';}}
  function hideStatus(){if(status){status.classList.remove('show');status.textContent='';}if(statusTimer){clearTimeout(statusTimer);statusTimer=null;}}
  function tell(message,success,duration){if(!status)return;hideStatus();status.textContent=message;status.classList.toggle('success',!!success);status.classList.add('show');statusTimer=setTimeout(hideStatus,duration||4500);}
- function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}
- if(isInstalled()){btn.style.display='none';if(help)help.style.display='none';hideStatus();}else{btn.style.display='block';}
- window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();deferredPrompt=event;btn.textContent='＋ Install Hi5 App';btn.style.display='block';if(help)help.style.display='none';hideStatus();});
+ function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}
+ function isInstalled(){return storedInstalled()||isStandalone();}
+ if(isStandalone())rememberInstalled();
+ if(isInstalled()){hideAllInstallUI();}
+ else{btn.style.display='flex';}
+ window.addEventListener('beforeinstallprompt',function(event){
+  if(isInstalled()){event.preventDefault();hideAllInstallUI();return;}
+  event.preventDefault();deferredPrompt=event;btn.textContent='Install Hi5 App';btn.style.display='flex';if(help)help.style.display='none';hideStatus();
+ });
  btn.addEventListener('click',async function(){
-  if(isInstalled())return;
+  if(isInstalled()){hideAllInstallUI();return;}
   if(deferredPrompt){
    const promptEvent=deferredPrompt;deferredPrompt=null;if(help)help.style.display='none';
    tell('Choose Install in the prompt to add Hi5 to your phone.',false,5000);
    try{await promptEvent.prompt();const choice=await promptEvent.userChoice;
-    if(choice&&choice.outcome==='accepted'){tell('Hi5 is being installed…',true,5000);btn.textContent='Installing Hi5…';btn.disabled=true;}
-    else{tell('Installation cancelled. You can try again whenever you are ready.',false,4500);btn.textContent='＋ Install Hi5 App';btn.style.display='block';btn.disabled=false;}
-   }catch(error){tell('The installation prompt could not open. Use your browser menu and choose Install app.',false,6000);btn.textContent='＋ Install Hi5 App';btn.disabled=false;}
+    if(choice&&choice.outcome==='accepted'){rememberInstalled();hideAllInstallUI();tell('Hi5 is being installed. You can open it from your home screen.',true,4000);}
+    else{tell('Installation was cancelled. You can try again whenever you are ready.',false,4500);btn.textContent='Install Hi5 App';btn.style.display='flex';}
+   }catch(error){tell('To install Hi5, use your browser menu and choose Install app.',false,5500);}
   }else if(help){hideStatus();help.style.display=help.style.display==='block'?'none':'block';}
  });
- window.addEventListener('appinstalled',function(){btn.style.display='none';btn.disabled=false;if(help)help.style.display='none';tell('Hi5 Education Centre is installed successfully. Find it on your home screen.',true,4500);});
+ window.addEventListener('appinstalled',function(){rememberInstalled();hideAllInstallUI();});
  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').then(function(registration){return registration.update().catch(function(){});}).catch(function(error){console.error('Hi5 app setup:',error);});});}
 })();</script>
 <script>(function(){const b=document.getElementById('hi5ThemeToggle');if(!b)return;function set(t){document.documentElement.classList.toggle('dark',t==='dark');b.textContent=t==='dark'?'🌚':'🌙';const label=t==='dark'?'Switch to light theme':'Switch to dark theme';b.setAttribute('aria-label',label);b.title=label;try{localStorage.setItem('hi5-theme',t)}catch(e){}}set(document.documentElement.classList.contains('dark')?'dark':'light');b.onclick=()=>set(document.documentElement.classList.contains('dark')?'light':'dark')})();</script><script id="hi5-learners-submit-script">
