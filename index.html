@@ -1512,6 +1512,20 @@ html.dark .hi5-back-button,html.dark .hi5-search-result,html.dark .hi5-search-em
 html.dark .hi5-search-result-copy strong{color:#eaf1f6}
 html.dark .hi5-search-result-copy small{color:#afbdca}
 @media(max-width:640px){.hi5-search-result{align-items:flex-start;flex-direction:column;padding:13px}.hi5-search-result-actions{width:100%}.hi5-search-result-actions button{flex:1}}
+/* Learning library navigation: clearer hierarchy and touch-friendly cards */
+#dashboard{scroll-margin-top:90px}
+#dashboard>.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+#dashboard>.cards>.card{min-height:112px;padding:19px 17px;border:1px solid #e1e9ee;border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(15,42,66,.045);display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#dashboard>.cards>.card:hover{transform:translateY(-3px);border-color:#b9d3d0;box-shadow:0 12px 24px rgba(15,42,66,.09)}
+#dashboard>.cards>.card>div:first-child{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#eef5f4;font-size:27px!important}
+#dashboard>.cards>.card>div:nth-child(2)>div{font-size:16px;font-weight:750;color:#17324b}
+#dashboard>.cards>.card small{display:block;margin-top:5px;color:#687c8e;font-size:12px;line-height:1.45}
+.folder-card{display:flex;align-items:center;gap:15px;min-height:88px;padding:16px 18px;border:1px solid #e2e9ee;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,42,66,.04);cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.folder-card:hover{transform:translateY(-2px);border-color:#b9d3d0;box-shadow:0 10px 22px rgba(15,42,66,.08)}
+.file-card{border:1px solid #e3eaf0;border-radius:13px;background:#fff;padding:16px 18px;margin:10px 0;box-shadow:0 3px 12px rgba(15,42,66,.035)}
+@media(max-width:900px){#dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){#dashboard>.cards{grid-template-columns:1fr;gap:10px}#dashboard>.cards>.card{min-height:82px;padding:14px 15px}.folder-card{min-height:78px;padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){#dashboard>.cards>.card,.folder-card{transition:none}#dashboard>.cards>.card:hover,.folder-card:hover{transform:none}}
 </style>
 
 </head>
