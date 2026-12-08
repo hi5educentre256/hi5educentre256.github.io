@@ -1526,6 +1526,12 @@ html.dark .hi5-search-result-copy small{color:#afbdca}
 @media(max-width:900px){#dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:520px){#dashboard>.cards{grid-template-columns:1fr;gap:10px}#dashboard>.cards>.card{min-height:82px;padding:14px 15px}.folder-card{min-height:78px;padding:13px 14px}}
 @media(prefers-reduced-motion:reduce){#dashboard>.cards>.card,.folder-card{transition:none}#dashboard>.cards>.card:hover,.folder-card:hover{transform:none}}
+/* Separate WhatsApp and mobile-call actions in the contact section */
+.about-contact-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.about-contact-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #d7e4e8;border-radius:9px;background:#fff;color:#176b63;font-size:13px;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+.about-contact-actions a:hover{background:#edf6f4;border-color:#9fc8c2}
+.about-contact-actions a:focus-visible{outline:3px solid rgba(39,128,118,.28);outline-offset:2px}
+@media(max-width:520px){.about-contact-actions a{min-height:40px;padding:9px 14px}}
 </style>
 
 </head>
@@ -2809,7 +2815,7 @@ function about(){
       <h2 class="about-section-heading">Get in touch</h2>
       <div class="about-contact">
         <div class="about-contact-item about-headquarters-card"><strong>Main Headquarters</strong><span>Wakiso District, Uganda</span></div>
-        <div class="about-contact-item"><strong>Phone / WhatsApp</strong><a href="tel:+256702234701">+256 702 234 701</a></div>
+        <div class="about-contact-item"><strong>Phone / WhatsApp</strong><span>+256 702 234 701</span><div class="about-contact-actions"><a href="https://wa.me/256702234701" target="_blank" rel="noopener" aria-label="Message Hi5 Education Centre on WhatsApp">WhatsApp</a><a href="tel:+256702234701" aria-label="Call Hi5 Education Centre">Call mobile</a></div></div>
         <div class="about-contact-item"><strong>Email</strong><a href="mailto:hi5educentre256@gmail.com">hi5educentre256@gmail.com</a></div>
         <div class="about-contact-item"><strong>Founder email</strong><a href="mailto:isakofug@gmail.com">isakofug@gmail.com</a></div>
         <div class="about-contact-item"><strong>Website</strong><a href="https://hi5educentre256.github.io/" target="_blank" rel="noopener">hi5educentre256.github.io</a></div>
