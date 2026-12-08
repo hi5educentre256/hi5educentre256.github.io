@@ -2592,7 +2592,16 @@ function hi5InlinePdfUrl(url){
 }
 function viewPDF(url, name = "unknown"){
   gtag('event', 'view_pdf', { file_name: name });
-  window.open(hi5InlinePdfUrl(url), "_blank", "noopener");
+  let target=url;
+  try{
+    const parsed=new URL(url,window.location.href);
+    if(parsed.hostname!=="raw.githubusercontent.com"){
+      target=hi5InlinePdfUrl(url);
+    }
+  }catch(e){
+    target=hi5InlinePdfUrl(url);
+  }
+  window.open(target, "_blank", "noopener");
 }
 
 function openFile(url){
