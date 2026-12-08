@@ -1640,6 +1640,30 @@ html.dark #dashboard .card.primary,
 html.dark #dashboard .card.secondary,
 html.dark #dashboard .card.tertiary{background:#172b40!important;color:#edf4fa!important;border-color:#294158}
 html.dark #dashboard .card small{color:#b8c8d8}
+
+/* Hi5 homepage service directory */
+.hi5-service-hub{margin:30px 0 34px;padding:26px;background:linear-gradient(135deg,#f5f8fb 0%,#eef5f5 100%);border:1px solid #dce6eb;border-radius:22px}
+.hi5-service-hub-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.hi5-service-hub-kicker{display:block;color:#167b70;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.hi5-service-hub h2{margin:5px 0 6px;color:#102b45;font-size:clamp(21px,3vw,28px)}
+.hi5-service-hub-head p{margin:0;color:#526477;font-size:14px;line-height:1.6;max-width:620px}
+.hi5-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hi5-service-link{display:flex;align-items:center;gap:13px;min-height:82px;padding:15px;background:#fff;border:1px solid #dfe8ed;border-radius:15px;color:#102b45;text-decoration:none;box-shadow:0 4px 14px rgba(16,43,69,.045);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hi5-service-link:hover{transform:translateY(-2px);border-color:#8ab9b2;box-shadow:0 9px 20px rgba(16,43,69,.09)}
+.hi5-service-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#e8f3f1;color:#126f67;font-size:20px}
+.hi5-service-copy{min-width:0;flex:1}
+.hi5-service-copy strong{display:block;font-size:14px;line-height:1.35}
+.hi5-service-copy small{display:block;margin-top:4px;color:#617386;font-size:12px;line-height:1.4}
+.hi5-service-arrow{color:#167b70;font-size:20px}
+html.dark .hi5-service-hub{background:#14283a;border-color:#294158}
+html.dark .hi5-service-hub h2,html.dark .hi5-service-link{color:#edf4fa}
+html.dark .hi5-service-hub-head p,html.dark .hi5-service-copy small{color:#b8c8d8}
+html.dark .hi5-service-link{background:#1a3045;border-color:#314b61}
+html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
+@media(max-width:850px){.hi5-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hi5-service-hub{padding:19px 15px;border-radius:17px}.hi5-service-hub-head{display:block}.hi5-service-grid{grid-template-columns:1fr;gap:9px}.hi5-service-link{min-height:72px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.hi5-service-link{transition:none}}
+
 </style>
 </head>
 
@@ -1841,6 +1865,25 @@ Choose Your Level
     <article><strong style="display:block;color:#102b45;font-size:14px">Hi5 Online Holiday Teaching Programme</strong><p style="margin:5px 0 0;color:#526477;font-size:13px;line-height:1.65">Hi5 Education Centre invites learners from Nursery to Senior Six (S6) to participate in our online holiday teaching programme, running from 3 December 2026 to 3 January 2027. The programme will feature live lessons, revision, assignments and assessments designed to strengthen learners’ knowledge and prepare them for the next academic term. Admissions are in progress.</p></article>
   </div>
 </section>
+
+<section class="hi5-service-hub" id="hi5-service-hub" aria-labelledby="hi5-service-hub-title">
+  <div class="hi5-service-hub-head">
+    <div>
+      <span class="hi5-service-hub-kicker">Explore more at Hi5</span>
+      <h2 id="hi5-service-hub-title">Learning goes beyond the classroom</h2>
+      <p>Find the services and learning experiences available through Hi5 Education Centre.</p>
+    </div>
+  </div>
+  <div class="hi5-service-grid">
+    <a class="hi5-service-link" href="#hi5-online-learning" onclick="goOnlineLearning();return false;"><span class="hi5-service-icon" aria-hidden="true">▣</span><span class="hi5-service-copy"><strong>Online Learning</strong><small>Teacher-led lessons and registration</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+    <a class="hi5-service-link" href="#hi5-learners-space" onclick="goLearnersSpace();return false;"><span class="hi5-service-icon" aria-hidden="true">✎</span><span class="hi5-service-copy"><strong>Learners’ Space</strong><small>Submit schoolwork and learning activities</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+    <a class="hi5-service-link" href="#hi5-tv" onclick="goHi5TV();return false;"><span class="hi5-service-icon" aria-hidden="true">▶</span><span class="hi5-service-copy"><strong>Hi5 TV</strong><small>Watch educational video programmes</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+    <a class="hi5-service-link" href="#hi5-radio" onclick="goHi5Radio();return false;"><span class="hi5-service-icon" aria-hidden="true">♫</span><span class="hi5-service-copy"><strong>Hi5 Radio</strong><small>Listen to stories and school updates</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+    <a class="hi5-service-link" href="#hi5-academic-calendar" onclick="goAcademicCalendar();return false;"><span class="hi5-service-icon" aria-hidden="true">▦</span><span class="hi5-service-copy"><strong>Academic Calendar</strong><small>View school dates and important updates</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+    <a class="hi5-service-link" href="#hi5-about" onclick="openAbout();return false;"><span class="hi5-service-icon" aria-hidden="true">ⓘ</span><span class="hi5-service-copy"><strong>About Hi5</strong><small>Learn about our mission and values</small></span><span class="hi5-service-arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
 <section class="hi5-online-section" id="hi5-online-learning" aria-labelledby="hi5-online-title">
   <div class="hi5-online-hero"><div class="hi5-online-copy">
     <span class="hi5-online-kicker">FREE INITIAL LAUNCH · ADMISSIONS IN PROGRESS</span>
