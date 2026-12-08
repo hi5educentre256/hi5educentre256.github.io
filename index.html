@@ -1532,6 +1532,18 @@ html.dark .hi5-search-result-copy small{color:#afbdca}
 .about-contact-actions a:hover{background:#edf6f4;border-color:#9fc8c2}
 .about-contact-actions a:focus-visible{outline:3px solid rgba(39,128,118,.28);outline-offset:2px}
 @media(max-width:520px){.about-contact-actions a{min-height:40px;padding:9px 14px}}
+
+/* Breadcrumb navigation in resource browsing */
+.hi5-library-heading{margin:4px 0 22px;padding:22px 24px;border:1px solid #e1e9ee;border-radius:16px;background:linear-gradient(135deg,#f7fafc,#eef5f5)}
+.hi5-library-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:13px;color:#687b8c;font-size:12px}
+.hi5-library-crumb{border:0!important;background:transparent!important;padding:2px 0!important;color:#28766f!important;font-size:12px!important;font-weight:650;box-shadow:none!important;cursor:pointer}
+.hi5-library-crumb:hover{text-decoration:underline}
+.hi5-library-separator{color:#9aabb8}
+.hi5-library-current{color:#526a7c;font-weight:650}
+.hi5-library-heading h2{margin:0;color:#17324b;font-size:clamp(23px,3vw,30px);font-weight:780;letter-spacing:-.5px}
+.hi5-library-heading p{margin:7px 0 14px;color:#607487;font-size:13px;line-height:1.6}
+.hi5-library-back{border:1px solid #d4e0e6!important;border-radius:9px!important;background:#fff!important;color:#24465f!important;padding:8px 12px!important;font-size:12px!important;font-weight:650;cursor:pointer}
+@media(max-width:640px){.hi5-library-heading{padding:17px 16px;margin-bottom:17px}.hi5-library-breadcrumbs{gap:6px}.hi5-library-heading h2{font-size:23px}}
 </style>
 
 </head>
@@ -2249,6 +2261,26 @@ function back(){
   about();
 }
 
+/* Breadcrumb navigation for the learning-resource library */
+function hi5LibraryHeading(path,description){
+  const parts=path.split('/');
+  const crumbs=parts.map((part,index)=>{
+    const target=parts.slice(0,index+1).join('/');
+    const label=hi5EscapeHTML(part.replace(/-/g,' '));
+    if(index===parts.length-1)return '<span class="hi5-library-current" aria-current="page">'+label+'</span>';
+    return '<button type="button" class="hi5-library-crumb" data-library-path="'+hi5EscapeHTML(target)+'">'+label+'</button>';
+  }).join('<span class="hi5-library-separator" aria-hidden="true">/</span>');
+  return '<div class="hi5-library-heading"><nav class="hi5-library-breadcrumbs" aria-label="Resource location"><button type="button" class="hi5-library-crumb" data-library-home="true">Learning levels</button><span class="hi5-library-separator" aria-hidden="true">/</span>'+crumbs+'</nav><h2>'+hi5EscapeHTML(parts[parts.length-1].replace(/-/g,' '))+'</h2><p>'+description+'</p><button type="button" class="hi5-library-back" data-library-back="true">Back</button></div>';
+}
+function hi5BindLibraryBreadcrumbs(root){
+  root.querySelectorAll('[data-library-path]').forEach(button=>button.addEventListener('click',()=>{
+    const target=button.getAttribute('data-library-path');
+    if(target.split('/').length===1)openFolder(target);else openClass(target);
+  }));
+  root.querySelectorAll('[data-library-home]').forEach(button=>button.addEventListener('click',()=>goDashboard()));
+  root.querySelectorAll('[data-library-back]').forEach(button=>button.addEventListener('click',()=>back()));
+}
+
 /* OPEN FOLDER */
 function openFolder(folder){
   // Always use the dedicated branded Secondary landing page.
@@ -2261,7 +2293,7 @@ function openFolder(folder){
   getRepoDirectory(folder)
   .then(data=>{
 
-    let html = "<button onclick='back()'>⬅ Back</button><h2>"+folder+"</h2>";
+    let html = hi5LibraryHeading(folder,"Choose a class or learning stage to explore its available materials.");
 
     data.forEach(f => {
       if (f.type === "dir") {
@@ -2319,6 +2351,7 @@ else if (name.includes("degree")) icon = "🏅";
 
     html += `<div class="footer">© 2026 Hi5 Education Centre | All Rights Reserved</div>`;
     document.getElementById("content").innerHTML = html;
+    hi5BindLibraryBreadcrumbs(document.getElementById("content"));
   })
   .catch(error => showBrowseError(error.message || "Please try again."));
 }
@@ -2412,7 +2445,7 @@ function openClass(path){
   getRepoDirectory(path)
   .then(data=>{
 
-    let html = "<button onclick='back()'>⬅ Back</button><h2>"+path+"</h2>";
+    let html = hi5LibraryHeading(path,"Browse the subjects and learning resources available in this section.");
 
     data.forEach(f => {
 
@@ -2495,6 +2528,7 @@ html += `
 
     html += `<div class="footer">© 2026 Hi5 Education Centre | All Rights Reserved</div>`;
     document.getElementById("content").innerHTML = html;
+    hi5BindLibraryBreadcrumbs(document.getElementById("content"));
   })
   .catch(error => showBrowseError(error.message || "Please try again."));
 }
