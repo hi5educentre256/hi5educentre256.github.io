@@ -1546,6 +1546,101 @@ html.dark .hi5-search-result-copy small{color:#afbdca}
 @media(max-width:640px){.hi5-library-heading{padding:17px 16px;margin-bottom:17px}.hi5-library-breadcrumbs{gap:6px}.hi5-library-heading h2{font-size:23px}}
 </style>
 
+
+<style id="hi5-redesign-foundation-v1">
+:root{
+  --hi5-ink:#142b43;
+  --hi5-navy:#102b45;
+  --hi5-teal:#167b70;
+  --hi5-gold:#c6a46a;
+  --hi5-muted:#647487;
+  --hi5-line:#dce5ed;
+  --hi5-paper:#f5f8fb;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  min-height:78px;
+  padding:10px 24px 10px 76px;
+}
+.topbar .brand{flex:0 0 auto;margin-right:auto}
+.topbar-links{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(8px,1.5vw,22px);
+  margin-left:auto;
+}
+.topbar-links button{
+  margin:0;
+  padding:10px 2px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#e5edf4;
+  font:600 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  white-space:nowrap;
+  transition:color .18s ease;
+}
+.topbar-links button:hover{color:#e4c58e;background:transparent}
+.topbar-links button:focus-visible{
+  outline:2px solid #e4c58e;
+  outline-offset:5px;
+  border-radius:4px;
+}
+.hi5-theme-toggle{position:relative;right:auto;top:auto;flex:0 0 auto;margin-left:8px}
+.container#content{width:min(1280px,100%);margin:0 auto}
+#dashboard .card{
+  min-height:112px;
+  border:1px solid var(--hi5-line);
+  border-radius:16px;
+  box-shadow:0 7px 22px rgba(16,43,69,.06);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#dashboard .card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 28px rgba(16,43,69,.11);
+}
+#dashboard .card.nursery,
+#dashboard .card.primary,
+#dashboard .card.secondary,
+#dashboard .card.tertiary{
+  background:#fff!important;
+  color:var(--hi5-ink)!important;
+}
+#dashboard .card.nursery{border-left:4px solid #c6a46a}
+#dashboard .card.primary{border-left:4px solid #167b70}
+#dashboard .card.secondary{border-left:4px solid #426b91}
+#dashboard .card.tertiary{border-left:4px solid #8a78a8}
+#dashboard .card small{color:var(--hi5-muted);font-weight:500}
+.cards.counters .card{
+  border:1px solid var(--hi5-line);
+  border-radius:14px;
+  box-shadow:0 4px 16px rgba(16,43,69,.045);
+}
+@media(max-width:980px){
+  .topbar{gap:12px;padding-right:16px}
+  .topbar-links{gap:10px}
+  .topbar-links button{font-size:12px}
+}
+@media(max-width:760px){
+  .topbar{justify-content:center;min-height:66px;padding:9px 48px}
+  .topbar .brand{margin:0 auto}
+  .topbar-links{display:none}
+  .hi5-theme-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #dashboard .card{transition:none}
+}
+html.dark .topbar-links button{color:#e5edf4}
+html.dark #dashboard .card.nursery,
+html.dark #dashboard .card.primary,
+html.dark #dashboard .card.secondary,
+html.dark #dashboard .card.tertiary{background:#172b40!important;color:#edf4fa!important;border-color:#294158}
+html.dark #dashboard .card small{color:#b8c8d8}
+</style>
 </head>
 
 <body>
@@ -1568,6 +1663,13 @@ html.dark .hi5-search-result-copy small{color:#afbdca}
   <div class="brand" onclick="goDashboard()" role="button" tabindex="0" aria-label="Hi5 Education Centre home">
     <img src="images/logo.png" alt="Hi5 Logo"><div class="brand-text"><div class="title">Hi5 Education Centre</div><div class="subtitle">Learn Today, Lead Tomorrow</div></div>
   </div>
+  <nav class="topbar-links" aria-label="Quick links">
+    <button type="button" onclick="goDashboard()">Learning</button>
+    <button type="button" onclick="goOnlineLearning()">Online Learning</button>
+    <button type="button" onclick="goHi5TV()">Hi5 TV</button>
+    <button type="button" onclick="openAbout()">About</button>
+    <button type="button" onclick="openHi5Contact()">Contact</button>
+  </nav>
   <button class="hi5-theme-toggle" id="hi5ThemeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">🌙</button>
 </header>
 <div class="menu-backdrop" id="menuBackdrop" onclick="closeMenu()"></div>
