@@ -2804,15 +2804,20 @@ function hi5EscapeHTML(value){
 function hi5ResourceMatches(query){
   const q=String(query||"").trim().toLowerCase();
   if(!q)return fileIndex.slice();
-  const terms=q.split(/\\s+/).filter(Boolean);
-  return fileIndex.filter(f=>{
+  const terms=q.split(/\s+/).filter(Boolean);
+  const matches=fileIndex.filter(f=>{
     const searchable=(f.name+" "+f.path).toLowerCase();
     return terms.every(term=>searchable.includes(term));
-  }).sort((a,b)=>{
-    const an=a.name.toLowerCase().startsWith(q)?0:1;
-    const bn=b.name.toLowerCase().startsWith(q)?0:1;
-    return an-bn || a.path.localeCompare(b.path);
   });
+  const score=file=>{
+    const name=file.name.toLowerCase();
+    if(name===q)return 0;
+    if(name.startsWith(q))return 1;
+    if(name.includes(q))return 2;
+    if(terms.every(term=>name.includes(term)))return 3;
+    return 4;
+  };
+  return matches.sort((a,b)=>score(a)-score(b) || a.path.localeCompare(b.path));
 }
 function searchSuggestions(query){
   const box=document.getElementById("suggestList");
