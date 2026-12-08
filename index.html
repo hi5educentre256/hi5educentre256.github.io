@@ -703,6 +703,67 @@ html.dark .about-footer{background:linear-gradient(115deg,#06172b,#102f42);color
 .hi5-tv-screen:fullscreen .hi5-tv-side-mask,.hi5-tv-screen:fullscreen .hi5-tv-screen-ticker,.hi5-tv-screen:fullscreen .hi5-tv-live-badge{display:none!important}
 .hi5-tv-fullscreen-control{background:#dce9f2!important;color:#102b45!important}
 @media(max-width:600px){.hi5-tv-controls .hi5-tv-fullscreen-control{flex:1}}
+
+/* Official 2027 academic calendar layout */
+.hi5-official-calendar{scroll-margin-top:100px}
+.hi5-calendar-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 28px}
+.hi5-calendar-summary>div{padding:17px;border-radius:14px;background:linear-gradient(135deg,#102b45,#176b68);color:#fff;text-align:center}
+.hi5-calendar-summary strong{display:block;font-size:clamp(25px,4vw,34px);line-height:1.15;color:#f2d39b}
+.hi5-calendar-summary span{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.4px;color:#e3edf5}
+.hi5-calendar-block{margin:27px 0}
+.hi5-calendar-subhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hi5-calendar-subhead>div{display:flex;align-items:center;gap:10px}
+.hi5-calendar-subhead>div>span{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:#e6f1f8;color:#1764a0;font-size:11px;font-weight:900}
+.hi5-calendar-subhead h3{margin:0;color:#102b45;font-size:17px}
+.hi5-calendar-subhead>p{margin:0;color:#68788a;font-size:11px;text-align:right}
+.hi5-calendar-table-wrap{width:100%;overflow-x:auto;border:1px solid #dce5ed;border-radius:12px;background:#fff}
+.hi5-calendar-table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+.hi5-calendar-table th,.hi5-calendar-table td{padding:12px 13px;border-bottom:1px solid #e8eef3;text-align:left;vertical-align:middle}
+.hi5-calendar-table thead th{background:#102b45;color:#fff;font-size:11px;font-weight:800;letter-spacing:.3px}
+.hi5-calendar-table tbody th{color:#183d5e;font-weight:800;background:#f8fbfd}
+.hi5-calendar-table tbody td{color:#42566b}
+.hi5-calendar-table tbody tr:last-child th,.hi5-calendar-table tbody tr:last-child td{border-bottom:0}
+.hi5-calendar-table .hi5-calendar-total th,.hi5-calendar-table .hi5-calendar-total td{background:#eaf4f0;color:#145b46;font-weight:900}
+.hi5-calendar-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hi5-calendar-info-card{padding:17px;border:1px solid #dce5ed;border-radius:14px;background:#fff;min-width:0}
+.hi5-calendar-info-card h3{margin:5px 0 13px;color:#102b45;font-size:15px}
+.hi5-calendar-info-card ul{list-style:none;margin:0;padding:0}
+.hi5-calendar-info-card li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:11px;line-height:1.5}
+.hi5-calendar-info-card li:last-child{border-bottom:0}
+.hi5-calendar-info-card li span{color:#596b7d}
+.hi5-calendar-info-card li strong{color:#183d5e;text-align:right}
+.hi5-calendar-info-card .hi5-calendar-table{min-width:410px;font-size:10px}
+.hi5-calendar-info-card .hi5-calendar-table th,.hi5-calendar-info-card .hi5-calendar-table td{padding:9px 8px}
+.hi5-calendar-holiday-note{margin:11px 0 0;color:#5a6877;font-size:11px;line-height:1.6}
+.hi5-calendar-disclaimer{margin:13px 0 0;padding:11px 13px;border-radius:10px;background:#f1f6fa;color:#526477;font-size:11px;line-height:1.6}
+.hi5-calendar-notice{margin:24px 0;padding:17px 19px;border-left:4px solid #16815f;border-radius:12px;background:#edf5f2;color:#284b43}
+.hi5-calendar-notice>strong{display:block;margin-bottom:9px;color:#145b46;font-size:14px}
+.hi5-calendar-notice ul{margin:0;padding-left:19px}
+.hi5-calendar-notice li{margin:7px 0;font-size:11px;line-height:1.65}
+.hi5-calendar-source{margin:12px 0 0;padding-top:10px;border-top:1px solid #d5e6de;color:#526d64;font-size:10px;font-weight:700}
+.hi5-calendar-extra{margin-top:28px;padding-top:20px;border-top:1px solid #dce5ed}
+html.dark .hi5-calendar-subhead h3,html.dark .hi5-calendar-info-card h3{color:#eef5ff}
+html.dark .hi5-calendar-subhead>p,html.dark .hi5-calendar-info-card li span,html.dark .hi5-calendar-holiday-note{color:#c0cede}
+html.dark .hi5-calendar-table-wrap,html.dark .hi5-calendar-info-card{background:#1d3045;border-color:#3a526a}
+html.dark .hi5-calendar-table tbody th{background:#17283b;color:#e4eef9}
+html.dark .hi5-calendar-table tbody td{color:#d0dce8}
+html.dark .hi5-calendar-table tbody tr{border-color:#3a526a}
+html.dark .hi5-calendar-table .hi5-calendar-total th,html.dark .hi5-calendar-table .hi5-calendar-total td{background:#21483f;color:#b6efd4}
+html.dark .hi5-calendar-disclaimer{background:#1b3044;color:#c0cede}
+html.dark .hi5-calendar-notice{background:#18382f;color:#d8eee4}
+html.dark .hi5-calendar-notice>strong{color:#a9ebcd}
+html.dark .hi5-calendar-source{border-color:#36584b;color:#b6d8c8}
+@media(max-width:680px){
+ .hi5-calendar-summary{gap:7px}
+ .hi5-calendar-summary>div{padding:13px 7px}
+ .hi5-calendar-summary span{font-size:9px}
+ .hi5-calendar-subhead{display:block}
+ .hi5-calendar-subhead>p{margin:7px 0 0 41px;text-align:left}
+ .hi5-calendar-two-col{grid-template-columns:1fr}
+ .hi5-calendar-info-card li{font-size:10px}
+ .hi5-calendar-table{font-size:11px}
+}
+
 /* Hi5 Academic Calendar */
 .hi5-calendar-section{margin:30px auto 34px;padding:clamp(18px,3vw,28px);max-width:1100px;border:1px solid #d8e3ec;border-radius:20px;background:linear-gradient(145deg,#f8fbfd,#eef4f8);box-shadow:0 8px 24px rgba(16,43,69,.07);color:#102b45}
 .hi5-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
@@ -1720,12 +1781,122 @@ Choose Your Level
   </div>
   <div id="hi5-radio-programmes" class="hi5-radio-grid" aria-live="polite"><p class="hi5-radio-empty">Loading radio programmes…</p></div>
 </section>
-<section id="hi5-academic-calendar" class="hi5-calendar-section" aria-labelledby="hi5-calendar-heading">
+<section id="hi5-academic-calendar" class="hi5-calendar-section hi5-official-calendar" aria-labelledby="hi5-calendar-heading">
   <div class="hi5-calendar-heading">
-    <div><span class="hi5-calendar-kicker">IMPORTANT DATES</span><h2 id="hi5-calendar-heading">Academic Calendar</h2><p>Keep track of term dates, examinations, holidays and important Hi5 school activities, including online learning programmes.</p></div>
+    <div>
+      <span class="hi5-calendar-kicker">UGANDA • OFFICIAL SCHOOL DATES</span>
+      <h2 id="hi5-calendar-heading">Academic Calendar 2027</h2>
+      <p>Official school calendar for Government and Private Primary and Secondary Schools in Uganda, based on the Ministry of Education and Sports circular dated 23 November 2026.</p>
+    </div>
     <span class="hi5-calendar-icon" aria-hidden="true">▦</span>
   </div>
-  <div id="hi5-calendar-events" class="hi5-calendar-grid" aria-live="polite"><p class="hi5-calendar-empty">Loading academic calendar…</p></div>
+
+  <div class="hi5-calendar-summary">
+    <div><strong>260</strong><span>Total teaching days</span></div>
+    <div><strong>3</strong><span>School terms</span></div>
+    <div><strong>104</strong><span>Total holiday days</span></div>
+  </div>
+
+  <div class="hi5-calendar-block">
+    <div class="hi5-calendar-subhead"><div><span>01</span><h3>Primary and Secondary School Terms</h3></div><p>Opening and closing dates for the 2027 school year.</p></div>
+    <div class="hi5-calendar-table-wrap">
+      <table class="hi5-calendar-table">
+        <thead><tr><th>Term</th><th>Opens</th><th>Closes</th><th>Teaching days</th></tr></thead>
+        <tbody>
+          <tr><th>Term I</th><td>Monday, 1 February 2027</td><td>Friday, 30 April 2027</td><td>89</td></tr>
+          <tr><th>Term II</th><td>Monday, 24 May 2027</td><td>Friday, 20 August 2027</td><td>89</td></tr>
+          <tr><th>Term III</th><td>Monday, 13 September 2027</td><td>Friday, 3 December 2027</td><td>82</td></tr>
+          <tr class="hi5-calendar-total"><th colspan="3">Total teaching days</th><td>260</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="hi5-calendar-block">
+    <div class="hi5-calendar-subhead"><div><span>02</span><h3>School Holidays</h3></div><p>Official holiday periods between school terms.</p></div>
+    <div class="hi5-calendar-table-wrap">
+      <table class="hi5-calendar-table">
+        <thead><tr><th>Holiday</th><th>Begins</th><th>Ends</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><th>First-term holiday</th><td>Saturday, 1 May 2027</td><td>Sunday, 23 May 2027</td><td>23 days</td></tr>
+          <tr><th>Second-term holiday</th><td>Saturday, 21 August 2027</td><td>Sunday, 12 September 2027</td><td>23 days</td></tr>
+          <tr><th>Third-term holiday</th><td>Saturday, 4 December 2027</td><td>Sunday, 30 January 2028</td><td>58 days</td></tr>
+          <tr class="hi5-calendar-total"><th colspan="3">Total holiday days</th><td>104</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="hi5-calendar-two-col">
+    <div class="hi5-calendar-info-card">
+      <span class="hi5-calendar-kicker">03 • S1 AND S5</span>
+      <h3>Placement and Reporting Dates</h3>
+      <ul>
+        <li><span>S1 placement</span><strong>28–29 January 2027</strong></li>
+        <li><span>S1 reporting for Term I</span><strong>15 February 2027</strong></li>
+        <li><span>S5 placement</span><strong>11–12 February 2027</strong></li>
+        <li><span>S5 reporting for Term I</span><strong>22 February 2027</strong></li>
+      </ul>
+    </div>
+    <div class="hi5-calendar-info-card">
+      <span class="hi5-calendar-kicker">04 • OFFICIAL SCHOOL HOURS</span>
+      <h3>Daily School Schedule</h3>
+      <ul>
+        <li><span>Pre-primary schools</span><strong>8:00 AM – 12:30 PM</strong></li>
+        <li><span>Primary 1 and Primary 2</span><strong>8:00 AM – 1:00 PM</strong></li>
+        <li><span>Primary and post-primary schools</span><strong>8:00 AM – 4:30 PM</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hi5-calendar-block hi5-international-calendar">
+    <div class="hi5-calendar-subhead"><div><span>05</span><h3>International Schools Calendar 2027</h3></div><p>The Ministry circular lists separate indicative calendars for international schools.</p></div>
+    <div class="hi5-calendar-two-col">
+      <div class="hi5-calendar-info-card">
+        <h3>Northern Hemisphere</h3>
+        <div class="hi5-calendar-table-wrap"><table class="hi5-calendar-table compact">
+          <thead><tr><th>Term</th><th>School period</th><th>Teaching days</th></tr></thead>
+          <tbody>
+            <tr><th>Term 1</th><td>August/September–December 2026</td><td>65–75</td></tr>
+            <tr><th>Term 2</th><td>January–March/April 2027</td><td>60–65</td></tr>
+            <tr><th>Term 3</th><td>April–June/July 2027</td><td>55–60</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hi5-calendar-holiday-note"><strong>Holidays:</strong> December 2026–January 2027; March/April 2027; July–August 2027.</p>
+      </div>
+      <div class="hi5-calendar-info-card">
+        <h3>Southern Hemisphere</h3>
+        <div class="hi5-calendar-table-wrap"><table class="hi5-calendar-table compact">
+          <thead><tr><th>Term</th><th>School period</th><th>Teaching days</th></tr></thead>
+          <tbody>
+            <tr><th>Term 1</th><td>January/February–April 2027</td><td>60–65</td></tr>
+            <tr><th>Term 2</th><td>May–August 2027</td><td>65–70</td></tr>
+            <tr><th>Term 3</th><td>September–November/December 2027</td><td>55–60</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hi5-calendar-holiday-note"><strong>Holidays:</strong> April–May 2027; August–September 2027; December 2027–January 2028.</p>
+      </div>
+    </div>
+    <p class="hi5-calendar-disclaimer">International school opening and closing dates may differ according to each school's curriculum, examination schedule and term structure.</p>
+  </div>
+
+  <div class="hi5-calendar-notice">
+    <strong>Important Ministry guidance</strong>
+    <ul>
+      <li>Teaching and learning should begin on the first day of each school term. Schools should not shorten terms without prior written permission from the Permanent Secretary.</li>
+      <li>The calendar includes public holidays and weekends in its recorded day counts.</li>
+      <li>Boarding schools in the Kampala City Metropolitan area should stagger opening and closing dates over two to three days to reduce traffic congestion.</li>
+      <li>Dates for co-curricular activities are to be communicated through a detailed programme published on the Ministry website.</li>
+      <li>The Ministry states that the calendar must be followed by Government and Private Schools. Teaching during designated holidays requires written permission from the Permanent Secretary. Non-adherence may attract disciplinary action against implicated headteachers.</li>
+    </ul>
+    <p class="hi5-calendar-source">Source: Ministry of Education and Sports, circular dated 23 November 2026.</p>
+  </div>
+
+  <div class="hi5-calendar-extra">
+    <div class="hi5-calendar-subhead"><div><span>06</span><h3>Additional Hi5 Dates and Updates</h3></div><p>Other dates and school activities published by Hi5 Education Centre.</p></div>
+    <div id="hi5-calendar-events" class="hi5-calendar-grid" aria-live="polite"><p class="hi5-calendar-empty">No additional Hi5 dates have been published yet.</p></div>
+  </div>
+  <!-- Add the official Ministry circular PDF link here after the document is uploaded to the repository. -->
 </section>
 <div class="footer">
 © 2026 Hi5 Education Centre | All Rights Reserved
