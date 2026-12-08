@@ -1320,6 +1320,62 @@ html.dark .hi5-online-form input:not([type=checkbox]),html.dark .hi5-online-form
 @media(max-width:380px){
   .topbar .brand-text .title{font-size:clamp(14px,4.2vw,16px)!important}
 }
+
+/* Compact and balanced homepage hero banner */
+.hero{
+  height:auto;
+  min-height:360px;
+  padding:0;
+  align-items:center;
+}
+.hero-overlay{
+  padding:clamp(26px,4vw,44px) clamp(22px,5vw,54px);
+}
+.hero h1{
+  margin:14px 0 10px;
+  line-height:1.08;
+}
+.hero p{
+  margin:0 0 18px;
+  line-height:1.6;
+}
+.hero-footnote{
+  margin-top:17px;
+  line-height:1.5;
+}
+@media(max-width:640px){
+  .hero{
+    height:auto;
+    min-height:0;
+    margin:12px 0 18px;
+    align-items:center;
+  }
+  .hero-overlay{
+    padding:27px 21px 29px;
+  }
+  .hero-eyebrow{
+    font-size:9px;
+    letter-spacing:1.2px;
+    padding:7px 10px;
+  }
+  .hero h1{
+    margin:15px 0 10px;
+    font-size:clamp(31px,8vw,37px);
+    line-height:1.08;
+  }
+  .hero p{
+    margin:0 0 18px;
+    font-size:14px;
+    line-height:1.55;
+  }
+  .hero-buttons{gap:9px}
+  .hero-footnote{
+    margin-top:16px;
+    font-size:10px;
+    line-height:1.55;
+  }
+}
+
 </style>
 </head>
 
