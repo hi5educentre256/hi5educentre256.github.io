@@ -1431,6 +1431,8 @@ body{background:var(--hi5-paper);color:var(--hi5-ink);font-family:Inter,"Segoe U
 #dashboard .card small{display:block;margin-top:4px;color:#687c8e;font-size:12px;font-weight:500}
 .cards.counters{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 30px}
 .cards.counters .card{min-height:88px;padding:15px 13px;border:1px solid #e2e9ef;border-radius:13px;background:#fff!important;color:#17324b!important;box-shadow:0 4px 14px rgba(15,42,66,.045)}
+.cards.counters .card{cursor:default!important;pointer-events:none}
+.cards.counters .card:hover{transform:none!important;border-color:#e2e9ef!important;box-shadow:0 4px 14px rgba(15,42,66,.045)!important}
 .cards.counters .card>div:first-child{width:40px;height:40px;flex-basis:40px;font-size:22px!important}
 .cards.counters .card>div:nth-child(2)>div{font-size:13px}
 .cards.counters .card small{font-size:11px}
@@ -1656,7 +1658,7 @@ Choose Your Level
   <!-- ✔ COUNTERS SECTION -->
 <section class="cards counters">
 
-<div class="card primary" onclick="searchAll('')">
+<div class="card primary" aria-label="Total learning resources counter">
     <div style="font-size:30px;">📚</div>
     <div>
       <div>Total Resources</div>
