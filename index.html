@@ -810,6 +810,27 @@ html.dark .hi5-contact-dialog{background:#17263a;color:#f1f5f9}
 html.dark .hi5-contact-dialog h2{color:#f1f5f9}
 html.dark .hi5-contact-dialog p{color:#cbd5e1}
 
+ 
+/* About page: international profile and online-learning prominence */
+.about-online-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr);gap:clamp(22px,4vw,42px);align-items:center;padding:clamp(22px,4vw,38px);border-radius:25px;background:radial-gradient(circle at 100% 0,rgba(29,151,124,.2),transparent 38%),linear-gradient(125deg,#082b4a,#10556a);color:#fff;box-shadow:0 18px 42px rgba(8,43,74,.16)}
+.about-online-eyebrow{display:inline-block;margin-bottom:12px;color:#a8e8d6;font-size:10px;font-weight:900;letter-spacing:1.8px}
+.about-online-copy h2{margin:0 0 13px;color:#fff;font-size:clamp(24px,3vw,34px);line-height:1.2}
+.about-online-copy p{margin:0 0 12px;color:#dceaf2;font-size:14px;line-height:1.85}
+.about-online-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.about-online-actions button{border:1px solid #e6c98e;border-radius:999px;padding:12px 17px;background:#e6c98e;color:#142f46;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.about-online-actions button.secondary{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
+.about-online-actions button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.about-online-points{display:grid;gap:12px}
+.about-online-points>div{padding:16px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:rgba(255,255,255,.08)}
+.about-online-points strong{display:block;margin-bottom:5px;color:#fff;font-size:13px}
+.about-online-points span{display:block;color:#d3e5ec;font-size:12px;line-height:1.6}
+.about-founder-copy p+p{margin-top:12px}
+.about-founder-signoff{padding-top:12px;border-top:1px solid #d8e5ed;color:#14785f!important;font-size:12px!important;font-weight:750}
+html.dark .about-online-panel{background:radial-gradient(circle at 100% 0,rgba(29,151,124,.18),transparent 38%),linear-gradient(125deg,#10273d,#153f50)}
+html.dark .about-founder-signoff{border-color:#3c566c;color:#80d6bd!important}
+@media(max-width:760px){.about-online-panel{grid-template-columns:1fr}.about-online-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.about-online-panel{padding:21px;border-radius:19px}.about-online-points{grid-template-columns:1fr}.about-online-actions{display:grid}.about-online-actions button{width:100%}}
+
 </style>
 <style id="hi5-media-sections-theme">
 #hi5-announcements{box-sizing:border-box;margin:30px auto 34px!important;padding:clamp(18px,3vw,28px)!important;max-width:1100px;border:1px solid #d8e3ec;border-left:5px solid #15966a!important;border-radius:20px!important;background:linear-gradient(145deg,#fff,#f1f7fb)!important;box-shadow:0 10px 28px rgba(16,43,69,.08)!important;color:#102b45}
@@ -4156,7 +4177,7 @@ function about(){
       <div>
         <span class="about-eyebrow">WHO WE ARE</span>
         <h1>Opening doors to a brighter future through learning.</h1>
-        <p>Hi5 Education Centre is a digital education platform supporting learners, teachers, parents and educational institutions in Uganda and beyond through organised, curriculum-based learning resources and structured, teacher-led online lessons.</p>
+        <p>Hi5 Education Centre is a digital learning platform connecting learners, parents, teachers and educational institutions in Uganda and beyond with organised, curriculum-based resources and structured, teacher-led online studies. Through self-paced materials and live online lessons, Hi5 supports learning in and beyond the classroom.</p>
         <div class="about-motto">✦ Learn Today, Lead Tomorrow</div>
         <div class="about-headquarters-hero"><span aria-hidden="true">⌖</span><span><strong>Main Headquarters</strong><br>Wakiso District, Uganda</span></div>
       </div>
@@ -4185,9 +4206,30 @@ function about(){
           <li>Revision materials</li>
           <li>Academic resources</li>
           <li>Teacher reference materials</li>
-          <li>Live online lessons</li>
+          <li>Live, teacher-led online classes</li>
+          <li>Structured online study programmes</li>
           <li>Guided revision, assignments and assessments</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="about-section about-online-feature">
+      <div class="about-online-panel">
+        <div class="about-online-copy">
+          <span class="about-online-eyebrow">LEARN BEYOND THE CLASSROOM</span>
+          <h2>Online learning that brings teaching closer.</h2>
+          <p>Hi5 Online Learning extends the learning experience beyond printed resources. Learners can apply to join structured, teacher-led online lessons, interact with educators, follow an organised timetable and take part in guided practice and revision.</p>
+          <p>Programmes are available across Nursery, Primary, Secondary and Tertiary levels, with lesson arrangements tailored to the learner's stage of study.</p>
+          <div class="about-online-actions">
+            <button type="button" onclick="goOnlineLearning()">Explore online learning <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary" onclick="document.getElementById('hi5-online-registration')?.scrollIntoView({behavior:'smooth',block:'start'})">Apply for online studies</button>
+          </div>
+        </div>
+        <div class="about-online-points">
+          <div><strong>Live teaching</strong><span>Teacher-led lessons and guided interaction.</span></div>
+          <div><strong>Organised study</strong><span>Timetables, learning goals and regular sessions.</span></div>
+          <div><strong>Wider access</strong><span>Study from home or wherever you can connect.</span></div>
+        </div>
       </div>
     </section>
 
@@ -4229,7 +4271,9 @@ function about(){
         <div class="about-founder-copy">
           <h3>Mr Isa Kiggundu</h3>
           <p class="about-founder-role">Founder, Hi5 Education Centre</p>
-          <p>Hi5 Education Centre was founded with the vision of making quality educational resources easily accessible through technology. The aim is to support learners, teachers and schools with organised, curriculum-based learning materials that promote academic excellence and lifelong learning.</p>
+          <p>Mr Isa Kiggundu founded Hi5 Education Centre with a clear purpose: to make organised, quality learning resources easier to access and to use technology to extend educational support beyond the traditional classroom. His vision brings together two complementary parts of education—reliable learning materials and structured online teaching.</p>
+          <p>Through Hi5, he is working to build a digital education platform that serves learners at different stages, supports teachers with useful academic resources and gives families access to teacher-led online learning. The guiding principle is captured in the centre's motto: <strong>Learn Today, Lead Tomorrow.</strong></p>
+          <p class="about-founder-signoff">Founder’s focus: accessible education, purposeful use of technology and a better-supported learning journey.</p>
         </div>
       </div>
     </section>
