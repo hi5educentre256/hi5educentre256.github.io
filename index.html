@@ -1961,6 +1961,19 @@ html.dark .hi5-calendar-source{border-top-color:#3a625e!important;color:#c0cede!
 @media(max-width:560px){.hi5-calendar-section{margin:24px 10px!important;padding:17px 13px!important;border-radius:17px!important}.hi5-calendar-summary{grid-template-columns:1fr!important;gap:8px!important}.hi5-calendar-summary>div{padding:13px!important}.hi5-calendar-summary strong{font-size:25px!important}.hi5-calendar-heading{align-items:flex-start!important}.hi5-calendar-icon{width:45px;height:45px;flex-basis:45px;font-size:23px}.hi5-calendar-table{min-width:520px!important}.hi5-calendar-info-card{padding:14px!important}}
 
 </style>
+<style id="hi5-consistent-screen-fit">
+/* Keep the page fitted to the available screen width without disabling browser zoom. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin-right:0;margin-left:0}
+body{overflow-x:hidden}
+.container#content{width:100%;max-width:1280px;margin-inline:auto;box-sizing:border-box}
+.container#content>section,.container#content>div{min-width:0;max-width:100%}
+.container#content img,.container#content video,.container#content iframe,.container#content audio{max-width:100%}
+@media(max-width:640px){
+  .container#content{width:100%;padding-left:13px;padding-right:13px}
+  .container#content .hero,.container#content .hi5-tv-section,.container#content .hi5-radio-section{max-width:100%}
+}
+</style>
 </head>
 
 <body>
@@ -2469,10 +2482,7 @@ html.dark .hi5-calendar-source{border-top-color:#3a625e!important;color:#c0cede!
     </details>
   </div>
   <p class="hi5-tv-note">Choose a section to browse its videos. New videos published from the admin dashboard are added to the section you selected.</p>
-  <div style="margin-top:24px;padding-top:18px;border-top:1px solid #426078">
-    <h3 style="color:#f2d39b;margin:0 0 12px">More from Hi5 TV</h3>
-    <div id="hi5-tv-published" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><p style="color:#dce9f2">Loading published programmes…</p></div>
-  </div>
+  <div id="hi5-tv-published" hidden aria-hidden="true"></div>
 </section>
 <section id="hi5-radio" class="hi5-radio-section" aria-labelledby="hi5-radio-heading">
   <div class="hi5-radio-heading">
