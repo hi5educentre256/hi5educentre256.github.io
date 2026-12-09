@@ -1720,6 +1720,23 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 @media(max-width:520px){.hi5-level-heading{margin-top:25px}.hi5-level-heading p{font-size:13px}#dashboard>.cards{grid-template-columns:1fr;gap:11px!important}#dashboard .card{min-height:88px!important;padding:15px!important}}
 @media(prefers-reduced-motion:reduce){#dashboard .card{transition:none!important}}
 
+
+/* Hi5 resource overview and non-interactive statistics */
+.hi5-resource-overview{margin:26px 0 32px}
+.hi5-resource-overview-heading{margin:0 0 14px}
+.hi5-resource-overview-heading>span{display:block;margin-bottom:6px;color:#167b70;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.hi5-resource-overview-heading h2{margin:0;color:#102b45;font-size:clamp(21px,2.7vw,27px);font-weight:800;letter-spacing:-.35px}
+.hi5-resource-overview-heading p{margin:6px 0 0;color:#617386;font-size:13px;line-height:1.6}
+.hi5-resource-overview .cards.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0!important}
+.hi5-resource-overview .cards.counters .card{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:94px;padding:14px 12px!important;border:1px solid #dfe8ed!important;border-top:3px solid #167b70!important;border-radius:14px!important;background:#fff!important;color:#102b45!important;box-shadow:0 5px 16px rgba(16,43,69,.045)!important;cursor:default!important;pointer-events:none}
+.hi5-resource-overview .cards.counters .card>div:first-child{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#edf5f4!important;color:#167b70!important;font-size:21px!important}
+.hi5-resource-overview .cards.counters .card>div:nth-child(2)>div{color:#102b45!important;font-size:12px!important;font-weight:750!important;line-height:1.35}
+.hi5-resource-overview .cards.counters .card small{display:block;margin-top:5px;color:#167b70!important;font-size:13px!important;font-weight:800!important;line-height:1.3;overflow-wrap:anywhere}
+.hi5-resource-overview .cards.counters .card:hover{transform:none!important;border-color:#dfe8ed!important;box-shadow:0 5px 16px rgba(16,43,69,.045)!important}
+@media(max-width:950px){.hi5-resource-overview .cards.counters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.hi5-resource-overview{margin:22px 0 26px}.hi5-resource-overview .cards.counters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hi5-resource-overview .cards.counters .card{min-height:82px;padding:10px 9px!important;gap:8px}.hi5-resource-overview .cards.counters .card>div:first-child{width:34px;height:34px;flex-basis:34px;font-size:18px!important}.hi5-resource-overview .cards.counters .card>div:nth-child(2)>div{font-size:11px!important}.hi5-resource-overview .cards.counters .card small{font-size:12px!important}}
+@media(max-width:360px){.hi5-resource-overview .cards.counters{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -1871,7 +1888,13 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 
 </section>
 </div>
-  <!-- ✔ COUNTERS SECTION -->
+  <section class="hi5-resource-overview" id="hi5-resource-overview" aria-labelledby="hi5-resource-overview-title">
+  <div class="hi5-resource-overview-heading">
+    <span>RESOURCE OVERVIEW</span>
+    <h2 id="hi5-resource-overview-title">Learning resources at a glance</h2>
+    <p>A quick snapshot of the materials available across the Hi5 learning library.</p>
+  </div>
+<!-- ✔ COUNTERS SECTION -->
 <section class="cards counters">
 
 <div class="card primary" aria-label="Total learning resources counter">
@@ -1915,6 +1938,7 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
     </div>
   </div>
 
+</section>
 </section>
 <section id="hi5-announcements" style="display:block;margin:28px 0;padding:20px;background:#fff;border-radius:18px;box-shadow:0 5px 18px rgba(0,0,0,.07);border-left:5px solid #198754">
   <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:#198754">LATEST UPDATES</div>
