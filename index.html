@@ -1704,6 +1704,22 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
  .hero p{max-width:100%!important}
 }
 
+
+.hi5-level-heading{margin:30px 0 8px;padding:0 2px}
+.hi5-level-heading>span{display:block;margin-bottom:6px;color:#167b70;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.hi5-level-heading h2{margin:0!important;color:#102b45!important;font-size:clamp(23px,3vw,30px)!important;font-weight:800;letter-spacing:-.45px}
+.hi5-level-heading p{margin:7px 0 0;color:#617386;font-size:14px;line-height:1.6}
+#dashboard>.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px!important;margin-top:18px!important}
+#dashboard .card{position:relative;min-height:132px!important;padding:22px 18px!important;align-items:center;gap:14px;border:1px solid #dfe8ed!important;border-top:3px solid #167b70!important;border-radius:16px!important;background:#fff!important;color:#102b45!important;box-shadow:0 5px 18px rgba(16,43,69,.055)!important}
+#dashboard .card>div:first-child{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:15px!important;background:#edf5f4!important;color:#167b70!important;font-size:27px!important}
+#dashboard .card>div:nth-child(2)>div{color:#102b45!important;font-size:17px!important;font-weight:800!important}
+#dashboard .card small{margin-top:6px!important;color:#617386!important;font-size:12px!important;line-height:1.5}
+#dashboard .card:hover{transform:translateY(-4px)!important;border-color:#a9cbc5!important;box-shadow:0 13px 26px rgba(16,43,69,.1)!important}
+#dashboard .card:focus-visible{outline:3px solid #167b70!important;outline-offset:3px}
+@media(max-width:900px){#dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hi5-level-heading{margin-top:25px}.hi5-level-heading p{font-size:13px}#dashboard>.cards{grid-template-columns:1fr;gap:11px!important}#dashboard .card{min-height:88px!important;padding:15px!important}}
+@media(prefers-reduced-motion:reduce){#dashboard .card{transition:none!important}}
+
 </style>
 </head>
 
@@ -1812,9 +1828,11 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
   "></div>
 
 </div>
-<h2 style="margin-top:25px;font-size:20px;">
-Choose Your Level
-</h2>
+<div class="hi5-level-heading">
+  <span>YOUR LEARNING PATH</span>
+  <h2>Explore learning by level</h2>
+  <p>Choose your education stage to find relevant learning materials and resources.</p>
+</div>
   
 <div class="cards" id="dashboard">
 
@@ -1847,7 +1865,7 @@ Choose Your Level
   <div style="font-size:28px;">🎓</div>
   <div>
     <div>Tertiary</div>
-    <small>University Level</small>
+    <small>Degree programmes</small>
   </div>
 </div>
 
