@@ -2327,6 +2327,127 @@ body{background:#f3f6fa;color:#102b45}
 }
 </style>
 
+
+<style id="hi5-learning-level-cards-step3">
+/* Consistent learning-level cards with clear interaction affordance */
+#dashboard>.cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+#dashboard>.cards>.hi5-level-card{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  min-width:0!important;
+  min-height:142px!important;
+  padding:22px 18px 34px!important;
+  overflow:hidden!important;
+  border:1px solid #dce6ec!important;
+  border-top:4px solid #167b70!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#fff 0%,#f7fafc 100%)!important;
+  color:#102b45!important;
+  box-shadow:0 7px 20px rgba(16,43,69,.055)!important;
+  cursor:pointer!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+#dashboard>.cards>.hi5-level-card:before{
+  content:"";
+  position:absolute;
+  width:105px;height:105px;
+  right:-38px;top:-42px;
+  border-radius:50%;
+  background:rgba(22,123,112,.055);
+  pointer-events:none;
+}
+#dashboard>.cards>.hi5-level-card>div:first-child{
+  display:grid!important;
+  place-items:center!important;
+  width:56px!important;height:56px!important;
+  flex:0 0 56px!important;
+  border-radius:16px!important;
+  background:#eaf3f2!important;
+  color:#167b70!important;
+  font-size:29px!important;
+}
+#dashboard>.cards>.hi5-level-card>div:nth-child(2){min-width:0!important}
+#dashboard>.cards>.hi5-level-card>div:nth-child(2)>div{
+  color:#102b45!important;
+  font-size:18px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+}
+#dashboard>.cards>.hi5-level-card small{
+  display:block!important;
+  margin-top:6px!important;
+  color:#617386!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+#dashboard>.cards>.hi5-level-card:after{
+  content:"Explore  →";
+  position:absolute;
+  left:19px;bottom:13px;
+  color:#167b70;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.15px;
+}
+#dashboard>.cards>.hi5-level-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#b7d2ce!important;
+  box-shadow:0 14px 28px rgba(16,43,69,.11)!important;
+}
+#dashboard>.cards>.hi5-level-card:focus-visible{
+  outline:3px solid #167b70!important;
+  outline-offset:3px!important;
+}
+#dashboard>.cards>.hi5-level-card.nursery{border-top-color:#c6a46a!important}
+#dashboard>.cards>.hi5-level-card.primary{border-top-color:#167b70!important}
+#dashboard>.cards>.hi5-level-card.secondary{border-top-color:#426b91!important}
+#dashboard>.cards>.hi5-level-card.tertiary{border-top-color:#8a78a8!important}
+@media(max-width:900px){
+  #dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+}
+@media(max-width:520px){
+  #dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #dashboard>.cards>.hi5-level-card{
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    min-height:150px!important;
+    padding:16px 9px 35px!important;
+    gap:10px!important;
+    border-radius:15px!important;
+  }
+  #dashboard>.cards>.hi5-level-card>div:first-child{
+    width:48px!important;height:48px!important;flex-basis:48px!important;
+    border-radius:14px!important;font-size:25px!important;
+  }
+  #dashboard>.cards>.hi5-level-card>div:nth-child(2)>div{font-size:16px!important}
+  #dashboard>.cards>.hi5-level-card small{font-size:11px!important}
+  #dashboard>.cards>.hi5-level-card:after{
+    left:0;right:0;bottom:12px;text-align:center;font-size:10px
+  }
+}
+@media(max-width:340px){
+  #dashboard>.cards>.hi5-level-card{min-height:138px!important;padding-left:5px!important;padding-right:5px!important}
+  #dashboard>.cards>.hi5-level-card>div:nth-child(2)>div{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #dashboard>.cards>.hi5-level-card{transition:none!important}
+  #dashboard>.cards>.hi5-level-card:hover{transform:none!important}
+}
+html.dark #dashboard>.cards>.hi5-level-card{
+  background:linear-gradient(145deg,#172b40,#1b344b)!important;
+  border-color:#30475b!important;
+  color:#edf4fa!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.16)!important;
+}
+html.dark #dashboard>.cards>.hi5-level-card>div:nth-child(2)>div{color:#edf4fa!important}
+html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
+</style>
+
 </head>
 
 <body>
@@ -2446,7 +2567,7 @@ body{background:#f3f6fa;color:#102b45}
 <div class="cards" id="dashboard">
 
   <section class="cards" style="margin-top:20px;">
-<div class="card nursery" onclick="openFolder('Nursery')">
+<div class="card nursery hi5-level-card" role="button" tabindex="0" aria-label="Explore Nursery: Baby, Middle and Top" onclick="openFolder('Nursery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFolder('Nursery')}">
   <div style="font-size:28px;">📚</div>
   <div>
     <div>Nursery</div>
@@ -2454,7 +2575,7 @@ body{background:#f3f6fa;color:#102b45}
   </div>
 </div>
 
-<div class="card primary" onclick="openFolder('Primary')">
+<div class="card primary hi5-level-card" role="button" tabindex="0" aria-label="Explore Primary: P1 to P7" onclick="openFolder('Primary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFolder('Primary')}">
   <div style="font-size:28px;">📘</div>
   <div>
     <div>Primary</div>
@@ -2462,7 +2583,7 @@ body{background:#f3f6fa;color:#102b45}
   </div>
 </div>
 
-<div class="card secondary" onclick="openFolder('Secondary')">
+<div class="card secondary hi5-level-card" role="button" tabindex="0" aria-label="Explore Secondary: S1 to S6" onclick="openFolder('Secondary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFolder('Secondary')}">
   <div style="font-size:28px;">📗</div>
   <div>
     <div>Secondary</div>
@@ -2470,7 +2591,7 @@ body{background:#f3f6fa;color:#102b45}
   </div>
 </div>
 
-<div class="card tertiary" onclick="window.location.href='/Tertiary/'">
+<div class="card tertiary hi5-level-card" role="link" tabindex="0" aria-label="Explore Tertiary degree programmes" onclick="window.location.href='/Tertiary/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/Tertiary/'}">
   <div style="font-size:28px;">🎓</div>
   <div>
     <div>Tertiary</div>
