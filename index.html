@@ -1807,6 +1807,40 @@ html.dark .hi5-online-schedule-grid strong,html.dark .hi5-online-schedule h3,htm
 @media(max-width:760px){.hi5-online-process-grid{grid-template-columns:1fr}.hi5-online-process{padding:15px}.hi5-online-process-grid article{padding:11px}}
 @media(max-width:520px){.hi5-online-hero{align-items:flex-start!important}.hi5-online-copy h2{font-size:27px!important}.hi5-online-mark{flex-basis:76px;width:76px;height:76px;border-radius:20px}.hi5-online-mark span{font-size:26px}.hi5-online-mark small{font-size:8px}}
 
+
+/* Hi5 Learners' Space: align with the core navy, white and teal identity */
+.hi5-learners-section{border-top-color:#167b70!important;background:#f5f8fb!important;box-shadow:0 10px 26px rgba(16,43,69,.065)!important}
+.hi5-learners-heading{border-bottom-color:#dfe8ed!important}
+.hi5-learners-kicker{background:#edf5f4!important;color:#167b70!important}
+.hi5-learners-heading h2{color:#102b45!important;font-size:clamp(27px,4vw,35px)!important;letter-spacing:-.45px}
+.hi5-learners-heading p{color:#526477!important}
+.hi5-learners-symbol{background:linear-gradient(145deg,#102b45,#167b70)!important;color:#f2d39a!important}
+.hi5-learners-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 17px}
+.hi5-learners-process article{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid #dfe8ed;border-radius:13px;background:#fff}
+.hi5-learners-process article>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#edf5f4;color:#167b70;font-size:11px;font-weight:900}
+.hi5-learners-process strong{display:block;color:#102b45;font-size:12px;line-height:1.4}
+.hi5-learners-process small{display:block;margin-top:4px;color:#617386;font-size:11px;line-height:1.5}
+.hi5-learner-form{background:#fff!important;border-color:#dfe8ed!important;box-shadow:0 4px 14px rgba(16,43,69,.035)}
+.hi5-learner-fields label{color:#29435a!important}
+.hi5-learner-fields input:focus,.hi5-learner-fields select:focus,.hi5-learner-fields textarea:focus{border-color:#167b70!important;box-shadow:0 0 0 3px rgba(22,123,112,.13)!important}
+.hi5-learner-consent{color:#526477!important}
+.hi5-learner-consent input{accent-color:#167b70!important}
+.hi5-learner-submit{background:#167b70!important;box-shadow:0 5px 13px rgba(22,123,112,.16)}
+.hi5-learner-submit[data-channel="email"]{background:#102b45!important}
+.hi5-learners-privacy{padding:12px 14px;border-radius:10px;background:#f5f8fb;color:#617386!important}
+html.dark .hi5-learners-process article{background:#1d3045;border-color:#3a526a}
+html.dark .hi5-learners-process strong{color:#eef5ff}
+html.dark .hi5-learners-process small{color:#c0cede}
+html.dark .hi5-learners-process article>span{background:#244b4a;color:#a9e0d6}
+html.dark .hi5-learners-section{border-top-color:#55b9a8!important}
+html.dark .hi5-learners-kicker{background:#244b4a!important;color:#a9e0d6!important}
+html.dark .hi5-learners-symbol{background:linear-gradient(145deg,#102b45,#167b70)!important}
+html.dark .hi5-learners-heading h2{color:#eef5ff!important}
+html.dark .hi5-learner-form{background:#1d3045!important;border-color:#3a526a!important}
+html.dark .hi5-learners-privacy{background:#17283b;color:#c0cede!important}
+@media(max-width:760px){.hi5-learners-process{grid-template-columns:1fr;gap:8px}.hi5-learners-process article{padding:11px}}
+@media(max-width:700px){.hi5-learners-section{margin:24px 12px!important;padding:17px!important}.hi5-learners-heading{gap:12px}.hi5-learners-heading h2{font-size:27px!important}.hi5-learners-process{margin-bottom:13px}}
+
 </style>
 </head>
 
@@ -2140,8 +2174,13 @@ html.dark .hi5-online-schedule-grid strong,html.dark .hi5-online-schedule h3,htm
 <section class="hi5-learners-section" id="hi5-learners-space" aria-labelledby="hi5-learners-title">
   <div class="hi5-learners-heading">
     <div><span class="hi5-learners-kicker">YOUR QUESTIONS MATTER</span><h2 id="hi5-learners-title">Hi5 Learners’ Space</h2>
-    <p>Submit your schoolwork to Hi5 Education Centre using WhatsApp or email. Complete the details below, choose your preferred method, then attach clear photographs or documents before sending.</p></div>
+    <p>Share your assignments and questions with Hi5 Education Centre. Complete the learner details, choose WhatsApp or email, then attach your schoolwork before sending it to your teacher.</p></div>
     <div class="hi5-learners-symbol" aria-hidden="true">✎</div>
+  </div>
+  <div class="hi5-learners-process" aria-label="How to submit schoolwork">
+    <article><span>01</span><div><strong>Enter learner details</strong><small>Provide the learner, class and assignment information.</small></div></article>
+    <article><span>02</span><div><strong>Choose how to send</strong><small>Submit using WhatsApp or email.</small></div></article>
+    <article><span>03</span><div><strong>Attach your work</strong><small>Add clear photos or documents, then send.</small></div></article>
   </div>
   <form id="hi5-learner-form" class="hi5-learner-form">
     <div class="hi5-learner-fields">
