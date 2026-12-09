@@ -1764,6 +1764,49 @@ html.dark .hi5-announcement-card p{color:#d0dce7}
 html.dark .hi5-announcements-mark{background:#244b4a;color:#a9e0d6}
 @media(max-width:600px){.hi5-announcements{padding:17px 14px;border-radius:17px}.hi5-announcements-mark{width:46px;height:46px;flex-basis:46px;border-radius:13px}.hi5-announcement-card{padding:16px 13px}.hi5-announcement-card h3{font-size:16px}.hi5-announcement-card p{font-size:12px;line-height:1.7}}
 
+
+/* Hi5 Online Learning: clearer virtual-classroom layout */
+.hi5-online-section{border-top:5px solid #167b70!important;background:#f5f8fb!important}
+.hi5-online-hero{align-items:center!important;padding:8px 4px 25px!important}
+.hi5-online-kicker{background:#edf5f4!important;color:#126f67!important}
+.hi5-online-copy h2{color:#102b45!important;font-size:clamp(27px,4vw,36px)!important;line-height:1.16!important}
+.hi5-online-copy p{color:#526477!important;font-size:14px!important;line-height:1.75!important}
+.hi5-online-cta{background:#167b70!important;color:#fff!important;box-shadow:0 6px 16px rgba(22,123,112,.18)!important}
+.hi5-online-mark{background:linear-gradient(145deg,#102b45,#167b70)!important;color:#f2d39a!important}
+.hi5-online-details{gap:12px!important;margin-top:18px!important}
+.hi5-online-details article{background:#fff!important;border-color:#dfe8ed!important;box-shadow:0 4px 13px rgba(16,43,69,.035)}
+.hi5-online-icon{background:#edf5f4!important;color:#167b70!important}
+.hi5-online-details h3{color:#102b45!important}
+.hi5-online-details p{color:#617386!important}
+.hi5-online-process{margin-top:18px;padding:19px;border:1px solid #dfe8ed;border-radius:15px;background:#fff}
+.hi5-online-process-heading>span{display:block;margin-bottom:5px;color:#167b70;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.hi5-online-process-heading h3{margin:0;color:#102b45;font-size:17px;font-weight:800}
+.hi5-online-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+.hi5-online-process-grid article{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e1e9ee;border-radius:12px;background:#f7fafb}
+.hi5-online-process-grid article>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#edf5f4;color:#167b70;font-size:11px;font-weight:900}
+.hi5-online-process-grid strong{display:block;color:#102b45;font-size:12px;line-height:1.4}
+.hi5-online-process-grid small{display:block;margin-top:4px;color:#617386;font-size:11px;line-height:1.5}
+.hi5-online-schedule,.hi5-online-registration{background:#fff!important;border-color:#dfe8ed!important;box-shadow:0 4px 14px rgba(16,43,69,.035)}
+.hi5-online-schedule h3,.hi5-online-registration h3{color:#102b45!important;font-weight:800!important}
+.hi5-online-schedule-grid>div{background:#f5f8fb!important;border-color:#dfe8ed!important}
+.hi5-online-schedule-grid strong{color:#102b45!important}
+.hi5-online-schedule-grid span{color:#617386!important}
+.hi5-online-registration-heading{padding-bottom:13px;border-bottom:1px solid #e5ebf0}
+.hi5-online-form label{color:#29435a!important}
+.hi5-online-checks{background:#f5f8fb!important}
+.hi5-online-terms{background:#f9fbfc!important;border-color:#dfe8ed!important}
+.hi5-online-terms h4{color:#102b45!important}
+.hi5-online-submit button{background:#167b70!important}
+.hi5-online-submit button+button{background:#102b45!important}
+html.dark .hi5-online-process,html.dark .hi5-online-process-grid article{background:#1d3045;border-color:#3a526a}
+html.dark .hi5-online-process-heading h3,html.dark .hi5-online-process-grid strong{color:#eef5ff}
+html.dark .hi5-online-process-grid small{color:#c0cede}
+html.dark .hi5-online-schedule,html.dark .hi5-online-registration{background:#1d3045!important;border-color:#3a526a!important}
+html.dark .hi5-online-schedule-grid>div,html.dark .hi5-online-checks,html.dark .hi5-online-terms{background:#17283b!important;border-color:#3a526a!important}
+html.dark .hi5-online-schedule-grid strong,html.dark .hi5-online-schedule h3,html.dark .hi5-online-registration h3,html.dark .hi5-online-terms h4{color:#eef5ff!important}
+@media(max-width:760px){.hi5-online-process-grid{grid-template-columns:1fr}.hi5-online-process{padding:15px}.hi5-online-process-grid article{padding:11px}}
+@media(max-width:520px){.hi5-online-hero{align-items:flex-start!important}.hi5-online-copy h2{font-size:27px!important}.hi5-online-mark{flex-basis:76px;width:76px;height:76px;border-radius:20px}.hi5-online-mark span{font-size:26px}.hi5-online-mark small{font-size:8px}}
+
 </style>
 </head>
 
@@ -2016,6 +2059,14 @@ html.dark .hi5-announcements-mark{background:#244b4a;color:#a9e0d6}
     <article><span class="hi5-online-icon">🎥</span><div><h3>Live lessons</h3><p>Teacher-led online classes with explanations, interaction and guided practice.</p></div></article>
     <article><span class="hi5-online-icon">📅</span><div><h3>Organised timetable</h3><p>Receive your confirmed weekly timetable before lessons begin.</p></div></article>
     <article><span class="hi5-online-icon">🆓</span><div><h3>Free initial launch</h3><p>There is no tuition or registration fee during the initial launch period.</p></div></article>
+  </div>
+  <div class="hi5-online-process" aria-label="How to apply for Hi5 Online Learning">
+    <div class="hi5-online-process-heading"><span>HOW IT WORKS</span><h3>Three simple steps to apply</h3></div>
+    <div class="hi5-online-process-grid">
+      <article><span>01</span><div><strong>Complete the form</strong><small>Provide the learner and parent or guardian details.</small></div></article>
+      <article><span>02</span><div><strong>Send your application</strong><small>Choose WhatsApp or email and send the prepared application.</small></div></article>
+      <article><span>03</span><div><strong>Wait for confirmation</strong><small>Hi5 reviews the application and contacts you about admission.</small></div></article>
+    </div>
   </div>
   <div class="hi5-online-schedule">
     <h3>Monthly programme and lesson frequency</h3>
