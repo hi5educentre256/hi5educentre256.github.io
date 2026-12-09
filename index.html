@@ -1685,6 +1685,25 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 .hero-eyebrow{color:#f2d39b}
 @media(max-width:600px){.hi5-tv-head{padding:18px 16px!important}.hi5-tv-title{font-size:27px!important}.hi5-radio-heading{gap:12px}}
 
+
+/* Refined Hi5 welcome banner */
+.hero{isolation:isolate;background-position:center 42%!important}
+.hero:before{z-index:0!important;background:linear-gradient(90deg,rgba(7,27,45,.91) 0%,rgba(7,27,45,.76) 48%,rgba(7,27,45,.34) 100%)!important}
+.hero-overlay{max-width:800px!important}
+.hero-eyebrow{font-size:10px!important;letter-spacing:1.35px!important}
+.hero h1{max-width:680px!important;font-weight:800!important}
+.hero h1 em{color:#f2d39a!important;-webkit-text-fill-color:#f2d39a!important}
+.hero p{max-width:610px!important}
+.hero-primary{background:linear-gradient(135deg,#f2d39a,#d6b276)!important;color:#102b45!important}
+.hero-secondary{border-color:rgba(255,255,255,.66)!important;background:rgba(255,255,255,.13)!important;color:#fff!important}
+.hero-secondary:focus-visible,.hero-primary:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+@media(max-width:640px){
+ .hero:before{background:linear-gradient(90deg,rgba(7,27,45,.92),rgba(7,27,45,.74))!important}
+ .hero-eyebrow{font-size:9px!important;letter-spacing:1px!important;line-height:1.5}
+ .hero h1{max-width:100%!important}
+ .hero p{max-width:100%!important}
+}
+
 </style>
 </head>
 
@@ -1755,14 +1774,14 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 
 <section class="hero">
   <div class="hero-overlay">
-    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> YOUR LEARNING JOURNEY STARTS HERE</div>
-    <h1>Unlock the joy of <em>learning.</em></h1>
-    <p>Explore organised learning resources and teacher-led online lessons for every stage — from Nursery and Primary to Secondary and Tertiary.</p>
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> UGANDA CURRICULUM • NURSERY TO TERTIARY</div>
+    <h1>Every learner deserves the tools to <em>succeed.</em></h1>
+    <p>Discover organised learning materials and online teaching opportunities for every stage of education — all in one place.</p>
     <div class="hero-buttons">
       <button class="hero-primary" onclick="goDashboard()">Explore Learning <span>→</span></button>
       <button class="hero-secondary" type="button" onclick="openHi5Contact()">Talk to Hi5 <span>↗</span></button>
     </div>
-    <div class="hero-footnote"><span>✓</span> Learning resources and online teaching <b>•</b> Made for learners and educators</div>
+    <div class="hero-footnote"><span>✓</span> Learn Today, Lead Tomorrow <b>•</b> Supporting learners and educators</div>
   </div>
   <div class="hero-corner-mark">HI5 <span>EDUCATION CENTRE</span></div>
 </section>
