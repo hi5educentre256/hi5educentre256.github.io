@@ -1737,6 +1737,33 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 @media(max-width:640px){.hi5-resource-overview{margin:22px 0 26px}.hi5-resource-overview .cards.counters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hi5-resource-overview .cards.counters .card{min-height:82px;padding:10px 9px!important;gap:8px}.hi5-resource-overview .cards.counters .card>div:first-child{width:34px;height:34px;flex-basis:34px;font-size:18px!important}.hi5-resource-overview .cards.counters .card>div:nth-child(2)>div{font-size:11px!important}.hi5-resource-overview .cards.counters .card small{font-size:12px!important}}
 @media(max-width:360px){.hi5-resource-overview .cards.counters{grid-template-columns:1fr}}
 
+
+/* Hi5 announcements: clear, dated notice-board presentation */
+.hi5-announcements{display:block;margin:30px 0 34px;padding:25px;background:#f5f8fb;border:1px solid #dfe8ed;border-radius:20px;box-shadow:0 7px 22px rgba(16,43,69,.045)}
+.hi5-announcements-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.hi5-announcements-kicker{display:block;margin-bottom:5px;color:#167b70;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.hi5-announcements-heading h2{margin:0;color:#102b45;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.4px}
+.hi5-announcements-heading p{margin:6px 0 0;color:#617386;font-size:13px;line-height:1.6}
+.hi5-announcements-mark{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:17px;background:#e8f3f1;color:#167b70;font-size:11px;font-weight:900;letter-spacing:1px}
+.hi5-announcement-list{display:grid;gap:12px}
+.hi5-announcement-card{padding:20px;background:#fff;border:1px solid #dfe8ed;border-left:4px solid #167b70;border-radius:15px;box-shadow:0 4px 14px rgba(16,43,69,.035)}
+.hi5-announcement-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.hi5-announcement-tag{padding:5px 9px;border-radius:999px;background:#edf5f4;color:#167b70;font-size:9px;font-weight:850;letter-spacing:1px}
+.hi5-announcement-status{color:#617386;font-size:11px;font-weight:650}
+.hi5-announcement-card h3{margin:0;color:#102b45;font-size:18px;font-weight:800;line-height:1.35}
+.hi5-announcement-dates{display:flex;align-items:center;gap:7px;margin-top:9px;color:#167b70;font-size:12px;font-weight:750}
+.hi5-announcement-card p{margin:11px 0 0;color:#526477;font-size:13px;line-height:1.75}
+.hi5-announcement-action{display:inline-flex;align-items:center;gap:8px;margin-top:15px;color:#126f67;font-size:13px;font-weight:800;text-decoration:none}
+.hi5-announcement-action:hover{text-decoration:underline}
+.hi5-announcement-action:focus-visible{outline:3px solid #167b70;outline-offset:4px;border-radius:3px}
+html.dark .hi5-announcements{background:#14283a;border-color:#294158}
+html.dark .hi5-announcements-heading h2,html.dark .hi5-announcement-card h3{color:#edf4fa}
+html.dark .hi5-announcements-heading p,html.dark .hi5-announcement-status{color:#b8c8d8}
+html.dark .hi5-announcement-card{background:#1a3045;border-color:#314b61;border-left-color:#55b9a8}
+html.dark .hi5-announcement-card p{color:#d0dce7}
+html.dark .hi5-announcements-mark{background:#244b4a;color:#a9e0d6}
+@media(max-width:600px){.hi5-announcements{padding:17px 14px;border-radius:17px}.hi5-announcements-mark{width:46px;height:46px;flex-basis:46px;border-radius:13px}.hi5-announcement-card{padding:16px 13px}.hi5-announcement-card h3{font-size:16px}.hi5-announcement-card p{font-size:12px;line-height:1.7}}
+
 </style>
 </head>
 
@@ -1940,11 +1967,23 @@ html.dark .hi5-service-icon{background:#244b4a;color:#a9e0d6}
 
 </section>
 </section>
-<section id="hi5-announcements" style="display:block;margin:28px 0;padding:20px;background:#fff;border-radius:18px;box-shadow:0 5px 18px rgba(0,0,0,.07);border-left:5px solid #198754">
-  <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:#198754">LATEST UPDATES</div>
-  <h2 style="margin:5px 0 12px;color:#102b45;font-size:22px">Hi5 Announcements</h2>
-  <div id="hi5-announcement-items" style="display:grid;gap:10px">
-    <article><strong style="display:block;color:#102b45;font-size:14px">Hi5 Online Holiday Teaching Programme</strong><p style="margin:5px 0 0;color:#526477;font-size:13px;line-height:1.65">Hi5 Education Centre invites learners from Nursery to Senior Six (S6) to participate in our online holiday teaching programme, running from 3 December 2026 to 3 January 2027. The programme will feature live lessons, revision, assignments and assessments designed to strengthen learners’ knowledge and prepare them for the next academic term. Admissions are in progress.</p></article>
+<section id="hi5-announcements" class="hi5-announcements" aria-labelledby="hi5-announcements-title">
+  <div class="hi5-announcements-heading">
+    <div>
+      <span class="hi5-announcements-kicker">NEWS &amp; NOTICES</span>
+      <h2 id="hi5-announcements-title">Hi5 Announcements</h2>
+      <p>Important information and updates from Hi5 Education Centre.</p>
+    </div>
+    <span class="hi5-announcements-mark" aria-hidden="true">NEWS</span>
+  </div>
+  <div id="hi5-announcement-items" class="hi5-announcement-list">
+    <article class="hi5-announcement-card">
+      <div class="hi5-announcement-meta"><span class="hi5-announcement-tag">ONLINE LEARNING</span><span class="hi5-announcement-status">Admissions in progress</span></div>
+      <h3>Hi5 Online Holiday Teaching Programme</h3>
+      <div class="hi5-announcement-dates"><span aria-hidden="true">▦</span> 3 December 2026 – 3 January 2027</div>
+      <p>Hi5 Education Centre invites learners from Nursery to Senior Six (S6) to participate in our online holiday teaching programme. The programme features live lessons, revision, assignments and assessments designed to strengthen learners’ knowledge and prepare them for the next academic term.</p>
+      <a class="hi5-announcement-action" href="#hi5-online-learning" onclick="goOnlineLearning();return false;">Explore online learning <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
