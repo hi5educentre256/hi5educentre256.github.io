@@ -4030,50 +4030,49 @@ function searchAll(query){
 }
 
 function loadStats(){
+  const ids=["totalFiles","textbooks","lessons","papers","schemes"];
+  const setCount=(id,value,label)=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent=value.toLocaleString()+" "+label;
+  };
+
   getRepoTree()
   .then(data => {
+    if(!data || !Array.isArray(data.tree)) throw new Error("The learning resources index is unavailable.");
 
-    let total = 0;
-    let textbooks = 0;
-    let lessons = 0;
-    let papers = 0;
-    let schemes = 0;
+    let total=0, textbooks=0, lessons=0, papers=0, schemes=0;
 
-    data.tree.forEach(f => {
-      if(f.type === "blob" && f.path && /\\.pdf$/i.test(f.path)){
-        total++;
+    data.tree.forEach(file=>{
+      const path=String(file.path||"");
+      if(file.type!=="blob" || !/\.pdf$/i.test(path)) return;
 
-        let name = f.path.toLowerCase();
+      total++;
+      const lower=path.toLowerCase();
+      const inTextbooks=/\/(?:textbooks|all-[^/]*textbooks)\//.test(lower) || /(^|[\s_/-])(?:textbook|textbooks|book|books)([\s_.-]|$)/.test(lower);
+      const inLessons=/\/lesson[- ]notes?\//.test(lower) || /lesson[- ]notes?/.test(lower);
+      const inSchemes=/\/schemes?[- ]of[- ]work\//.test(lower) || /schemes?[- ]of[- ]work/.test(lower);
+      const inPapers=/\/past[- ]papers?\//.test(lower) || /past[- ]papers?|exam|paper/.test(lower);
 
-        if(name.includes("textbook") || name.includes("book")){
-          textbooks++;
-        }
-        else if(name.includes("lesson") || name.includes("notes")){
-          lessons++;
-        }
-        else if(name.includes("past") || name.includes("exam") || name.includes("paper")){
-          papers++;
-        }
-        else if(name.includes("scheme")){
-          schemes++;
-        }
-      }
+      if(inTextbooks) textbooks++;
+      else if(inLessons) lessons++;
+      else if(inSchemes) schemes++;
+      else if(inPapers) papers++;
     });
 
-    document.getElementById("totalFiles").innerText = total.toLocaleString() + " PDF files";
-    document.getElementById("textbooks").innerText = textbooks.toLocaleString() + " · Paid 🔒";
-    document.getElementById("lessons").innerText = lessons.toLocaleString() + " · Free";
-    document.getElementById("papers").innerText = papers.toLocaleString() + " · Free";
-    document.getElementById("schemes").innerText = schemes.toLocaleString() + " · Free";
+    setCount("totalFiles",total,"PDF files");
+    setCount("textbooks",textbooks,"· Paid 🔒");
+    setCount("lessons",lessons,"· Free");
+    setCount("papers",papers,"· Free");
+    setCount("schemes",schemes,"· Free");
   })
-  .catch(error => {
-    ["totalFiles","textbooks","lessons","papers","schemes"].forEach(id => {
-      const el=document.getElementById(id); if(el) el.innerText="Temporarily unavailable";
+  .catch(error=>{
+    ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.textContent="Temporarily unavailable";
     });
     console.error("Hi5 resource counters:",error);
   });
 }
-
 function loadFileIndex(){
   getRepoTree()
   .then(data => {
