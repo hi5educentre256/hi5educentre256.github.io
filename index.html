@@ -811,6 +811,20 @@ html.dark .hi5-contact-dialog h2{color:#f1f5f9}
 html.dark .hi5-contact-dialog p{color:#cbd5e1}
 
  
+
+/* Institutional profile additions: founding year, global access, quality and partnerships */
+.about-established{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:9px 13px;border:1px solid rgba(230,197,141,.38);border-radius:999px;background:rgba(255,255,255,.075);color:#f2d7a7;font-size:11px;font-weight:800;letter-spacing:.35px}
+.about-established span{color:#9fe5ca}
+.about-reach-card{background:radial-gradient(circle at 100% 0,rgba(25,145,115,.07),transparent 36%),linear-gradient(145deg,#fff,#f7fbfd)}
+.about-reach-card p+p{margin-top:12px}
+.about-quality-card,.about-partnership-card{height:100%}
+.about-partnership-link{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:10px 14px;border-radius:999px;background:#eaf4fb;color:#145b8e;text-decoration:none;font-size:12px;font-weight:850;transition:background .18s,transform .18s}
+.about-partnership-link:hover{background:#dceefa;transform:translateY(-1px)}
+html.dark .about-reach-card{background:linear-gradient(145deg,#17283b,#1b3041)}
+html.dark .about-partnership-link{background:#203b54;color:#b9dcfa}
+html.dark .about-established{color:#f4d9a8}
+@media(max-width:760px){.about-established{margin-top:12px}}
+
 /* About page: international profile and online-learning prominence */
 .about-online-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr);gap:clamp(22px,4vw,42px);align-items:center;padding:clamp(22px,4vw,38px);border-radius:25px;background:radial-gradient(circle at 100% 0,rgba(29,151,124,.2),transparent 38%),linear-gradient(125deg,#082b4a,#10556a);color:#fff;box-shadow:0 18px 42px rgba(8,43,74,.16)}
 .about-online-eyebrow{display:inline-block;margin-bottom:12px;color:#a8e8d6;font-size:10px;font-weight:900;letter-spacing:1.8px}
@@ -4180,6 +4194,7 @@ function about(){
         <p>Hi5 Education Centre is a digital learning platform connecting learners, parents, teachers and educational institutions in Uganda and beyond with organised, curriculum-based resources and structured, teacher-led online studies. Through self-paced materials and live online lessons, Hi5 supports learning in and beyond the classroom.</p>
         <div class="about-motto">✦ Learn Today, Lead Tomorrow</div>
         <div class="about-headquarters-hero"><span aria-hidden="true">⌖</span><span><strong>Main Headquarters</strong><br>Wakiso District, Uganda</span></div>
+        <div class="about-established"><span aria-hidden="true">✦</span> Established in 2026</div>
       </div>
       <div class="about-hero-mark" aria-label="Hi5"><span>Hi5</span></div>
     </section>
@@ -4258,10 +4273,26 @@ function about(){
     </section>
 
     <section class="about-section">
-      <h2 class="about-section-heading">A commitment to better learning</h2>
-      <div class="about-card">
-        <p>We are committed to empowering learners, supporting teachers and assisting parents through accessible educational resources and structured online teaching. Learners can use Hi5 to prepare lessons, revise, complete assignments and assessments, and take part in live online classes that support their academic progress.</p>
+      <h2 class="about-section-heading">International reach</h2>
+      <div class="about-card about-reach-card">
+        <div class="about-icon">◎</div>
+        <p>Established in Uganda, Hi5 Education Centre is built to make learning resources and online teaching accessible beyond geographical boundaries. Learners, families and educators can connect with Hi5 from different locations through its digital platform, while its current learning resources are organised around the Ugandan education system.</p>
+        <p>Our ambition is to grow an inclusive learning community that connects education, knowledge and opportunity across borders.</p>
       </div>
+    </section>
+
+    <section class="about-section about-grid">
+      <article class="about-card about-quality-card">
+        <div class="about-icon">✓</div>
+        <h3>Quality assurance</h3>
+        <p>We are committed to maintaining relevant, clearly organised and curriculum-aligned learning materials. Hi5 aims to review educational content for accuracy, clarity and usefulness, support effective teaching, and improve resources as curricula and learning needs evolve.</p>
+      </article>
+      <article class="about-card about-partnership-card">
+        <div class="about-icon">◇</div>
+        <h3>Partnerships and collaboration</h3>
+        <p>Hi5 welcomes collaboration with schools, teachers, education professionals, institutions and organisations that share a commitment to accessible, high-quality education. Together, we can develop learning opportunities, share expertise and extend educational support to more communities.</p>
+        <a class="about-partnership-link" href="mailto:hi5educentre256@gmail.com?subject=Hi5%20Education%20Centre%20Partnership%20Enquiry">Discuss a partnership <span aria-hidden="true">→</span></a>
+      </article>
     </section>
 
     <section class="about-section">
