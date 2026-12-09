@@ -1332,6 +1332,70 @@ html.dark .hi5-online-form input:not([type=checkbox]),html.dark .hi5-online-form
 @media(max-width:560px){.hi5-online-form-grid{grid-template-columns:1fr}.hi5-online-full{grid-column:auto}.hi5-online-submit{flex-direction:column}.hi5-online-submit button{width:100%}}
 </style>
 
+<style id="hi5-online-learning-final-polish">
+/* Refined online learning presentation */
+.hi5-online-section{overflow:hidden}
+.hi5-online-copy{min-width:0}
+.hi5-online-hero{align-items:center}
+.hi5-online-details article{min-width:0;box-shadow:0 3px 10px rgba(16,43,69,.035);transition:transform .18s ease,border-color .18s ease}
+.hi5-online-details article:hover{transform:translateY(-2px);border-color:#b9d7d0}
+.hi5-online-process{margin-top:22px!important;padding:clamp(16px,2.5vw,22px)!important;border-color:#dbe6ec!important;background:linear-gradient(145deg,#fff,#f7fafc)!important}
+.hi5-online-process-heading>span{letter-spacing:1.6px}
+.hi5-online-process-heading h3{font-size:18px!important}
+.hi5-online-process-grid article{height:100%;box-sizing:border-box;background:#f4f8fa!important;border-color:#dfe8ee!important}
+.hi5-online-process-grid article>span{background:#e5f3ed!important;color:#147653!important}
+.hi5-online-schedule,.hi5-online-registration{border-radius:17px!important;padding:clamp(17px,2.6vw,25px)!important}
+.hi5-online-schedule h3,.hi5-online-registration h3{font-size:19px!important;letter-spacing:-.2px}
+.hi5-online-schedule-grid>div{min-height:92px;justify-content:flex-start}
+.hi5-online-schedule-grid strong{font-size:14px!important}
+.hi5-online-registration{border-top:3px solid #16835f!important}
+.hi5-online-registration-heading{margin-bottom:20px!important}
+.hi5-online-registration-heading .hi5-online-kicker{margin-bottom:8px}
+.hi5-online-form-grid{gap:15px!important}
+.hi5-online-form label{line-height:1.45}
+.hi5-online-form input:not([type=checkbox]),.hi5-online-form select,.hi5-online-form textarea{min-height:45px;border-radius:10px!important}
+.hi5-online-form textarea{min-height:94px;resize:vertical}
+.hi5-online-form input::placeholder,.hi5-online-form textarea::placeholder{color:#8796a5}
+.hi5-online-form input:focus-visible,.hi5-online-form select:focus-visible,.hi5-online-form textarea:focus-visible,.hi5-online-submit button:focus-visible,.hi5-online-cta:focus-visible{outline:3px solid #75bfa8!important;outline-offset:2px}
+.hi5-online-checks{border:1px solid #e0e9ee!important}
+.hi5-online-checks input{accent-color:#16835f}
+.hi5-online-terms{max-height:280px;overflow:auto;overscroll-behavior:contain}
+.hi5-online-terms ol{padding-right:5px}
+.hi5-online-submit{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+.hi5-online-submit button{min-height:47px;border-radius:11px!important;transition:filter .15s ease,transform .15s ease}
+.hi5-online-submit button+button{background:#174b78!important}
+.hi5-online-submit button:active{transform:translateY(1px)}
+.hi5-online-form-note{padding:11px 13px;border-radius:10px;background:#f1f6f8}
+.hi5-online-section>.hi5-online-note:last-child{margin-top:18px}
+html.dark .hi5-online-details article:hover{border-color:#557c76}
+html.dark .hi5-online-process{background:linear-gradient(145deg,#17283b,#1a2e42)!important;border-color:#344b63!important}
+html.dark .hi5-online-process-heading h3,html.dark .hi5-online-process-grid strong{color:#eef5ff!important}
+html.dark .hi5-online-process-grid article{background:#1d3045!important;border-color:#3a526a!important}
+html.dark .hi5-online-process-grid article>span{background:#21483f!important;color:#a9ebcd!important}
+html.dark .hi5-online-registration{border-top-color:#36b88a!important}
+html.dark .hi5-online-registration-heading{border-bottom-color:#344b63}
+html.dark .hi5-online-checks{border-color:#3a526a!important}
+html.dark .hi5-online-terms{background:#142538!important}
+html.dark .hi5-online-form-note{background:#20364a;color:#d4e1ed}
+@media(max-width:760px){
+ .hi5-online-hero{align-items:flex-start}
+ .hi5-online-details{gap:10px}
+ .hi5-online-details article{padding:14px}
+ .hi5-online-process-grid{grid-template-columns:1fr;gap:9px}
+ .hi5-online-process-grid article{align-items:center}
+ .hi5-online-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .hi5-online-section{padding:17px!important}
+ .hi5-online-copy h2{font-size:25px!important}
+ .hi5-online-copy p{font-size:13px!important}
+ .hi5-online-mark{margin-top:8px}
+ .hi5-online-submit{grid-template-columns:1fr}
+ .hi5-online-schedule-grid>div{min-height:0;padding:12px}
+ .hi5-online-terms{max-height:240px}
+}
+@media(prefers-reduced-motion:reduce){.hi5-online-details article,.hi5-online-submit button{transition:none!important}}
+</style>
 <style id="hi5-topbar-title-size-adjustment">
 /* Increase the school name slightly on phones without changing its wording or moving the theme control. */
 @media(max-width:640px){
