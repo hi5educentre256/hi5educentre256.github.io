@@ -2731,6 +2731,55 @@ html.dark .hi5-radio-card audio{color-scheme:dark}
 }
 @media(prefers-reduced-motion:reduce){.hi5-tv-controls button,.hi5-tv-folder,.hi5-tv-thumb,.hi5-radio-card{transition:none!important}}
 </style>
+<style id="hi5-all-device-layout-audit">
+/* Shared responsive safeguards for desktop, tablet and mobile */
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg{max-width:100%}
+#content,.container{min-width:0;max-width:100%}
+#content{overflow-x:clip}
+#hi5-announcements,.hi5-online-section,.hi5-learners-section,.hi5-tv-section,.hi5-radio-section,.hi5-calendar-section,.about-page,.hi5-service-hub,.hi5-resource-overview{min-width:0;max-width:100%}
+#hi5-announcements,.hi5-online-section,.hi5-learners-section,.hi5-tv-section,.hi5-radio-section,.hi5-calendar-section{overflow-wrap:anywhere}
+.hi5-online-form-grid,.hi5-online-details,.hi5-online-schedule-grid,.hi5-learners-process,.hi5-learner-fields,.hi5-radio-grid,.hi5-tv-video-grid,.hi5-service-grid,.hi5-calendar-at-glance,.hi5-calendar-two-col{min-width:0}
+.hi5-online-form-grid>*,.hi5-online-details>*,.hi5-online-schedule-grid>*,.hi5-learners-process>*,.hi5-learner-fields>*,.hi5-radio-grid>*,.hi5-tv-video-grid>*,.hi5-service-grid>*,.hi5-calendar-at-glance>*,.hi5-calendar-two-col>*{min-width:0}
+#hi5-announcement-items,.hi5-radio-grid,.hi5-tv-video-grid{width:100%}
+.hi5-radio-card audio{display:block}
+.hi5-calendar-table-wrap,.hi5-calendar-table-container{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hi5-calendar-table{max-width:100%}
+@media(min-width:761px) and (max-width:1100px){
+ #content{padding-left:22px;padding-right:22px}
+ #hi5-announcements,.hi5-online-section,.hi5-learners-section,.hi5-tv-section,.hi5-radio-section,.hi5-calendar-section{max-width:100%}
+ .hi5-online-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hi5-online-form-grid,.hi5-learner-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hi5-radio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hi5-tv-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hi5-calendar-two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #content{padding-left:14px;padding-right:14px}
+ .hi5-online-form-grid,.hi5-learner-fields{grid-template-columns:1fr}
+ .hi5-online-form-grid>.hi5-online-full,.hi5-learner-fields>.hi5-learner-wide{grid-column:auto}
+ .hi5-radio-grid,.hi5-tv-video-grid,.hi5-service-grid{grid-template-columns:1fr}
+ .hi5-calendar-at-glance,.hi5-calendar-two-col{grid-template-columns:1fr}
+ .hi5-online-submit,.hi5-learner-submit-options{grid-template-columns:1fr}
+ .hi5-tv-controls{display:flex;flex-wrap:wrap}
+ .hi5-tv-controls button{flex:1 1 90px}
+ .hi5-calendar-table-wrap,.hi5-calendar-table-container{width:100%;overflow-x:auto}
+}
+@media(max-width:420px){
+ #content{padding-left:10px;padding-right:10px}
+ #hi5-announcements,.hi5-online-section,.hi5-learners-section,.hi5-tv-section,.hi5-radio-section,.hi5-calendar-section{border-radius:15px!important}
+ #hi5-announcements .hi5-announcements-heading,.hi5-online-hero,.hi5-learners-heading,.hi5-tv-head,.hi5-radio-heading,.hi5-calendar-heading{min-width:0}
+ .hi5-online-copy h2,.hi5-learners-heading h2,.hi5-tv-title,.hi5-radio-heading h2,.hi5-calendar-heading h2{overflow-wrap:anywhere}
+ .hi5-online-mark,.hi5-learners-symbol,.hi5-tv-safe-label,.hi5-radio-icon,.hi5-calendar-icon{flex-shrink:0}
+ .hi5-online-schedule-grid{grid-template-columns:1fr!important}
+ .hi5-resource-overview .cards.counters{grid-template-columns:1fr}
+ .hi5-tv-controls button{flex-basis:100%;min-width:0}
+ .hi5-radio-card audio{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .hi5-online-details article,.hi5-learners-process article,.hi5-tv-thumb,.hi5-radio-card,.hi5-tv-controls button,.hi5-learner-submit{transition:none!important}
+}
+</style>
 </head>
 
 <body>
