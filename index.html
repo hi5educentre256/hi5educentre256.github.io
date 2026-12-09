@@ -1974,6 +1974,63 @@ body{overflow-x:hidden}
   .container#content .hero,.container#content .hi5-tv-section,.container#content .hi5-radio-section{max-width:100%}
 }
 </style>
+
+<style id="hi5-homepage-layout-step1">
+/* Homepage layout refinement — visual-only overrides */
+:root{--hi5-navy:#0b2340;--hi5-teal:#167b70;--hi5-gold:#e8c58d;--hi5-muted:#607286}
+body{background:#f3f6fa;color:#102b45}
+.topbar{min-height:72px!important;padding:10px clamp(16px,3vw,34px)!important;background:linear-gradient(110deg,#091f3a 0%,#123c5b 68%,#12665e 100%)!important;box-shadow:0 5px 20px rgba(7,27,54,.16);border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar .brand{gap:13px;padding:5px 9px}
+.topbar .brand img{width:45px;height:45px;border:1px solid rgba(255,255,255,.3);border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.topbar .brand-text .title{font-size:17px;letter-spacing:-.25px}
+.topbar .brand-text .subtitle{font-size:11px;letter-spacing:.2px}
+.menu-toggle{border-radius:10px!important}
+.container#content{max-width:1220px!important;padding:22px clamp(15px,2.5vw,28px) 36px!important}
+.container#content>.hero{margin:4px 0 24px!important;min-height:360px;height:clamp(360px,39vw,440px)!important;border:1px solid rgba(255,255,255,.3);border-radius:22px!important;background-position:center 42%!important;box-shadow:0 18px 42px rgba(8,32,55,.16)!important}
+.hero:before{background:linear-gradient(90deg,rgba(6,25,47,.93) 0%,rgba(7,32,55,.82) 52%,rgba(8,38,57,.36) 100%)!important}
+.hero-overlay{width:min(100%,820px)!important;box-sizing:border-box;padding:clamp(28px,5vw,54px)!important;text-align:left!important;margin-right:auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:13px;padding:7px 11px;border:1px solid rgba(242,211,154,.32);border-radius:999px;background:rgba(7,27,54,.34);color:#f2d39a!important;font-size:10px!important;font-weight:750;letter-spacing:1.2px!important}
+.hero h1{margin:0 0 14px!important;font-size:clamp(34px,4.4vw,53px)!important;line-height:1.12!important;letter-spacing:-1.5px!important}
+.hero p{margin:0 0 23px!important;font-size:clamp(14px,1.35vw,17px)!important;line-height:1.75!important;color:#e5edf5}
+.hero-buttons{justify-content:flex-start!important;gap:11px!important}
+.hero-buttons button{min-height:48px;padding:12px 20px!important;border-radius:11px!important;font-size:14px!important;box-shadow:0 7px 18px rgba(0,0,0,.14);transition:transform .2s ease,box-shadow .2s ease}
+.hero-buttons button:hover{transform:translateY(-2px)!important;box-shadow:0 10px 22px rgba(0,0,0,.2)}
+.hero-primary{background:linear-gradient(135deg,#f3d8a6,#d6b276)!important;color:#102b45!important}
+.hero-secondary{border:1px solid rgba(255,255,255,.58)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;backdrop-filter:blur(5px)}
+.hero-footnote{margin-top:22px!important;font-size:11px!important;letter-spacing:.15px;color:#e4edf5!important}
+.hero-corner-mark{right:22px;bottom:18px;opacity:.82}
+#suggestBox{margin:0 auto 26px!important;max-width:900px!important}
+#searchBox{font-family:inherit}
+.hi5-level-heading{margin-top:26px!important}
+@media(max-width:760px){
+ .topbar{min-height:64px!important;padding:8px 48px!important}
+ .topbar .brand img{width:40px;height:40px}
+ .topbar .brand-text .title{font-size:15px}
+ .topbar .brand-text .subtitle{font-size:10px}
+ .container#content{padding:13px 13px 28px!important}
+ .container#content>.hero{min-height:355px;height:auto!important;margin:2px 0 19px!important;border-radius:17px!important}
+ .hero:before{background:linear-gradient(90deg,rgba(6,25,47,.94),rgba(7,32,55,.82))!important}
+ .hero-overlay{padding:30px 22px 27px!important}
+ .hero h1{font-size:clamp(31px,8.5vw,40px)!important;line-height:1.14!important;letter-spacing:-1px!important}
+ .hero p{font-size:14px!important;line-height:1.65!important;margin-bottom:19px!important}
+ .hero-buttons{justify-content:flex-start!important}
+ .hero-buttons button{min-height:44px;padding:11px 14px!important;font-size:12px!important}
+ .hero-footnote{margin-top:18px!important;font-size:10px!important;line-height:1.6}
+ .hero-corner-mark{right:13px;bottom:12px;font-size:9px}
+ #suggestBox{margin-bottom:21px!important}
+}
+@media(max-width:380px){
+ .hero-overlay{padding:26px 17px 24px!important}
+ .hero-eyebrow{font-size:8px!important;letter-spacing:.7px!important}
+ .hero-buttons{gap:8px!important}
+ .hero-buttons button{padding:10px 11px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-buttons button{transition:none!important}
+ .hero-buttons button:hover{transform:none!important}
+}
+</style>
+
 </head>
 
 <body>
