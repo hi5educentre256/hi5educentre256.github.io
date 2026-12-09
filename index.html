@@ -2448,6 +2448,97 @@ html.dark #dashboard>.cards>.hi5-level-card>div:nth-child(2)>div{color:#edf4fa!i
 html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
 </style>
 
+
+<style id="hi5-resource-overview-refinement-step4">
+/* Make the resource overview feel like a clear library snapshot */
+.hi5-resource-overview{
+  margin:30px 0 38px!important;
+  padding:clamp(18px,2.7vw,28px)!important;
+  border:1px solid #e0e9ef!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#f7fafc 0%,#eef4f7 100%)!important;
+}
+.hi5-resource-overview-heading{margin:0 0 20px!important}
+.hi5-resource-overview-heading>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin-bottom:8px!important;
+  padding:6px 10px!important;
+  border-radius:999px!important;
+  background:#e3f0ee!important;
+  color:#126d64!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:1.45px!important;
+}
+.hi5-resource-overview-heading h2{
+  font-size:clamp(22px,2.8vw,29px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.55px!important;
+}
+.hi5-resource-overview-heading p{max-width:620px!important;font-size:13px!important;line-height:1.65!important}
+.hi5-resource-overview .cards.counters{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.hi5-resource-overview .cards.counters .card{
+  min-height:112px!important;
+  padding:17px 13px!important;
+  gap:11px!important;
+  border:1px solid #dfe8ed!important;
+  border-top:3px solid #9bb8c2!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 5px 16px rgba(16,43,69,.045)!important;
+}
+.hi5-resource-overview .cards.counters .card:first-child{
+  border:1px solid #153e59!important;
+  border-top:3px solid #d9bb85!important;
+  background:linear-gradient(145deg,#0c2947,#174a61)!important;
+  box-shadow:0 9px 21px rgba(12,41,71,.14)!important;
+}
+.hi5-resource-overview .cards.counters .card:first-child>div:first-child{background:rgba(255,255,255,.13)!important;color:#f3d7a5!important}
+.hi5-resource-overview .cards.counters .card:first-child>div:nth-child(2)>div{color:#fff!important}
+.hi5-resource-overview .cards.counters .card:first-child small{color:#f3d7a5!important}
+.hi5-resource-overview .cards.counters .card>div:first-child{
+  width:43px!important;height:43px!important;flex:0 0 43px!important;
+  border-radius:13px!important;background:#edf4f5!important;font-size:22px!important;
+}
+.hi5-resource-overview .cards.counters .card>div:nth-child(2){min-width:0!important}
+.hi5-resource-overview .cards.counters .card>div:nth-child(2)>div{
+  font-size:12px!important;font-weight:800!important;line-height:1.4!important;
+}
+.hi5-resource-overview .cards.counters .card small{
+  margin-top:6px!important;font-size:12px!important;font-weight:800!important;line-height:1.4!important;
+}
+@media(max-width:1050px){
+ .hi5-resource-overview .cards.counters{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:640px){
+ .hi5-resource-overview{margin:23px 0 28px!important;padding:17px 13px!important;border-radius:17px!important}
+ .hi5-resource-overview-heading{margin-bottom:15px!important}
+ .hi5-resource-overview .cards.counters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .hi5-resource-overview .cards.counters .card{
+   min-height:104px!important;padding:13px 10px!important;gap:8px!important;border-radius:13px!important;
+ }
+ .hi5-resource-overview .cards.counters .card>div:first-child{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:19px!important}
+ .hi5-resource-overview .cards.counters .card>div:nth-child(2)>div{font-size:11px!important}
+ .hi5-resource-overview .cards.counters .card small{font-size:11px!important;overflow-wrap:anywhere}
+}
+@media(max-width:350px){
+ .hi5-resource-overview .cards.counters .card{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-height:112px!important}
+ .hi5-resource-overview .cards.counters .card>div:first-child{width:32px!important;height:32px!important;flex-basis:32px!important}
+}
+html.dark .hi5-resource-overview{background:linear-gradient(145deg,#142b40,#1b3448)!important;border-color:#30485b!important}
+html.dark .hi5-resource-overview-heading h2{color:#edf4fa!important}
+html.dark .hi5-resource-overview-heading p{color:#bdcbd8!important}
+html.dark .hi5-resource-overview .cards.counters .card:not(:first-child){background:#20384c!important;border-color:#385267!important}
+html.dark .hi5-resource-overview .cards.counters .card:not(:first-child)>div:nth-child(2)>div{color:#edf4fa!important}
+html.dark .hi5-resource-overview .cards.counters .card:not(:first-child) small{color:#8bd0c5!important}
+</style>
+
 </head>
 
 <body>
@@ -2614,7 +2705,7 @@ html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
     <div style="font-size:30px;">📚</div>
     <div>
       <div>Total Resources</div>
-      <small id="totalFiles">Loading...</small>
+      <small id="totalFiles" aria-live="polite">Loading resource count…</small>
     </div>
   </div>
 
@@ -2622,7 +2713,7 @@ html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
     <div style="font-size:30px;">📘</div>
     <div>
       <div>Textbooks</div>
-      <small id="textbooks">Loading...</small>
+      <small id="textbooks" aria-live="polite">Loading…</small>
     </div>
   </div>
 
@@ -2630,7 +2721,7 @@ html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
     <div style="font-size:30px;">📝</div>
     <div>
       <div>Lesson Notes</div>
-      <small id="lessons">Loading...</small>
+      <small id="lessons" aria-live="polite">Loading…</small>
     </div>
   </div>
 
@@ -2638,7 +2729,7 @@ html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
     <div style="font-size:30px;">📄</div>
     <div>
       <div>Past Papers</div>
-      <small id="papers">Loading...</small>
+      <small id="papers" aria-live="polite">Loading…</small>
     </div>
   </div>
 
@@ -2647,7 +2738,7 @@ html.dark #dashboard>.cards>.hi5-level-card small{color:#bdcbd8!important}
     <div style="font-size:30px;">📊</div>
     <div>
       <div>Schemes of Work</div>
-      <small id="schemes">Loading...</small>
+      <small id="schemes" aria-live="polite">Loading…</small>
     </div>
   </div>
 
@@ -3949,7 +4040,7 @@ function loadStats(){
     let schemes = 0;
 
     data.tree.forEach(f => {
-      if(f.path && f.path.endsWith(".pdf")){
+      if(f.type === "blob" && f.path && /\\.pdf$/i.test(f.path)){
         total++;
 
         let name = f.path.toLowerCase();
@@ -3969,11 +4060,11 @@ function loadStats(){
       }
     });
 
-    document.getElementById("totalFiles").innerText = total;
-    document.getElementById("textbooks").innerText = textbooks + " (Paid 🔒)";
-    document.getElementById("lessons").innerText = lessons + " (Free)";
-    document.getElementById("papers").innerText = papers + " (Free)";
-    document.getElementById("schemes").innerText = schemes + " (Free)";
+    document.getElementById("totalFiles").innerText = total.toLocaleString() + " PDF files";
+    document.getElementById("textbooks").innerText = textbooks.toLocaleString() + " · Paid 🔒";
+    document.getElementById("lessons").innerText = lessons.toLocaleString() + " · Free";
+    document.getElementById("papers").innerText = papers.toLocaleString() + " · Free";
+    document.getElementById("schemes").innerText = schemes.toLocaleString() + " · Free";
   })
   .catch(error => {
     ["totalFiles","textbooks","lessons","papers","schemes"].forEach(id => {
