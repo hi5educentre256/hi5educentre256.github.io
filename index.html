@@ -3673,8 +3673,8 @@ function hi5BindLibraryBreadcrumbs(root){
 /* OPEN FOLDER */
 function openFolder(folder){
   // Always use the dedicated branded Secondary landing page.
-  if(folder === "Secondary"){
-    window.location.href = "/Secondary/";
+  if(["Nursery","Primary","Secondary"].includes(folder)){
+    window.location.href = "/" + folder + "/";
     return;
   }
   stack.push(document.getElementById("content").innerHTML);
