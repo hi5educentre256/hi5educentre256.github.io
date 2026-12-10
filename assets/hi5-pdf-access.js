@@ -16,10 +16,19 @@
   let pathname="";
   try{pathname=new URL(url,location.href).pathname.toLowerCase();}catch(e){}
   if(!pathname.endsWith(".pdf"))return;
-  if(el.classList.contains("download")||el.classList.contains("order")||el.getAttribute("aria-label")==="Download")return;
-  event.preventDefault();event.stopImmediatePropagation();
   const label=el.dataset.title||(el.closest(".resource-card,article")?.querySelector(".resource-name")?.textContent?.trim())||el.textContent.trim()||"Learning material";
-  const rule=classify(url,label),reader=new URL("/viewer/",location.origin);
+  const rule=classify(url,label);
+  if(el.classList.contains("order")||el.getAttribute("aria-label")==="Order")return;
+  if(el.hasAttribute("download")||el.classList.contains("download")){
+    if(!rule.download){
+      event.preventDefault();event.stopImmediatePropagation();
+      const message="Hello, I would like to order the textbook: "+label+". I understand the price is UGX 10,000. Please share payment instructions.";
+      window.open("https://wa.me/256702234701?text="+encodeURIComponent(message),"_blank","noopener");
+    }
+    return;
+  }
+  event.preventDefault();event.stopImmediatePropagation();
+  const reader=new URL("/viewer/",location.origin);
   reader.searchParams.set("file",url);reader.searchParams.set("name",label);
   reader.searchParams.set("mode",rule.full?"full":"first");reader.searchParams.set("download",rule.download?"yes":"no");
   window.open(reader.toString(),"_blank","noopener");
