@@ -7,7 +7,7 @@
     const tertiary=path.includes("/tertiary/");
     const textbook=/(^|\/)textbooks?(\/|$)/i.test(path)||
       /all[- ](?:p\d|senior[- ]?\d+)[- ]textbooks?/i.test(path)||
-      /textbook|text book|\bbook\b/i.test(name);
+      false;
     return {full:tertiary||textbook,download:!textbook};
   }
   document.addEventListener("click",function(event){
