@@ -4075,7 +4075,7 @@ function hi5PdfAccess(url,name){
   try{path=decodeURIComponent(new URL(url,window.location.href).pathname).toLowerCase();}catch(e){}
   const label=String(name||"").toLowerCase();
   const tertiary=path.includes("/tertiary/");
-  const textbook=/(^|\\/)textbooks?(\\/|$)/i.test(path)||/all[- ](?:p\\d|senior[- ]?\\d+)[- ]textbooks?/i.test(path)||/textbook|text book|\\bbook\\b/i.test(path+" "+label);
+  const textbook=!tertiary && (path.split("/").some(part=>part.includes("textbook")||part.includes("text book")) || label.includes("textbook") || label.includes("text book"));
   return {textbook,full:tertiary||textbook,download:!textbook};
 }
 function viewPDF(url, name = "unknown"){
