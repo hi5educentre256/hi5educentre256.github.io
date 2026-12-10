@@ -11,7 +11,7 @@
  }
  document.addEventListener("click",function(event){
   const el=event.target.closest&&event.target.closest("a[href],button[data-pdf]");
-  if(!el||el.hasAttribute("download")||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(!el||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const url=el.matches("button[data-pdf]")?new URL(el.dataset.pdf,location.href).href:el.href;
   let pathname="";
   try{pathname=new URL(url,location.href).pathname.toLowerCase();}catch(e){}
