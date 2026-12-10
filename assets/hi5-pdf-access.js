@@ -11,15 +11,15 @@
     return {full:tertiary||textbook,download:!textbook};
   }
   document.addEventListener("click",function(event){
-    const link=event.target.closest&&event.target.closest("a[href]");
-    if(!link||link.hasAttribute("download")||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    const href=link.href;
+    const control=event.target.closest&&event.target.closest("a[href],button[data-pdf]");
+    if(!control||control.hasAttribute("download")||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const href=control.matches("button[data-pdf]")?new URL(control.dataset.pdf,location.href).href:control.href;
     if(!/\.pdf(?:$|[?#])/i.test(href))return;
     const rule=classify(href);
-    event.preventDefault();
+    event.preventDefault();event.stopImmediatePropagation();
     const reader=new URL("/viewer/",location.origin);
     reader.searchParams.set("file",href);
-    reader.searchParams.set("name",link.getAttribute("data-title")||link.textContent.trim()||"Learning material");
+    reader.searchParams.set("name",control.getAttribute("data-title")||control.textContent.trim()||"Learning material");
     reader.searchParams.set("mode",rule.full?"full":"first");
     reader.searchParams.set("download",rule.download?"yes":"no");
     window.open(reader.toString(),"_blank","noopener");
