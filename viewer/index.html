@@ -62,7 +62,7 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  <iframe id="fallback" title="PDF document viewer"></iframe>
 </main>
 <footer class="reader-footer">Hi5 Education Centre · Learn Today, Lead Tomorrow</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
 <script>
 (function(){
  "use strict";
@@ -119,12 +119,17 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
    const a=document.createElement("a");a.href=file;a.download=(name||"learning-material").replace(/[\\/:*?"<>|]+/g,"_");a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   });
   if(!window.pdfjsLib){
-   if(previewFirst){showError("The first-page preview could not load. Please refresh and try again.");return;}
-   fallback.src=file;fallback.style.display="block";status.style.display="none";setControls(false);return;
+   status.innerHTML="<div class='spinner'></div><p>Loading the secure PDF preview…</p>";
+   const backup=document.createElement("script");
+   backup.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+   backup.onload=function(){openDocument();};
+   backup.onerror=function(){showError("The PDF preview service is temporarily unavailable. Please refresh and try again.");};
+   document.head.appendChild(backup);
+   return;
   }
   try{
-   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-   const loading=pdfjsLib.getDocument({url:file});
+   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+   const loading=pdfjsLib.getDocument({url:file,disableRange:true,disableStream:true});
    pdf=await loading.promise;
    pageCount.textContent="of "+pdf.numPages;
    status.style.display="none";setControls(true);
