@@ -33,12 +33,12 @@ self.addEventListener('fetch', event => {
     // Inject the shared PDF click handler into every learning-level page.
     // This covers dynamically generated View PDF links on P2 and other classes.
     const learningPage = request.mode === 'navigate' &&
-      /^\\/(nursery|primary|secondary|tertiary)\\//i.test(requestUrl.pathname);
+      /^\/(nursery|primary|secondary|tertiary)\//i.test(requestUrl.pathname);
     const contentType = response.headers.get('content-type') || '';
     if (learningPage && contentType.includes('text/html')) {
       let html = await response.clone().text();
       if (!html.includes('/assets/hi5-pdf-access.js')) {
-        html = html.replace(/<\\/body\\s*>/i, '<script src="/assets/hi5-pdf-access.js" defer></script></body>');
+        html = html.replace(/<\/body\s*>/i, '<script src="/assets/hi5-pdf-access.js" defer></script></body>');
       }
       const headers = new Headers(response.headers);
       headers.delete('content-length');
