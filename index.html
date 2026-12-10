@@ -2894,6 +2894,15 @@ html.dark .hi5-calendar-at-glance article{border-top-color:#55b9a8}
  .hi5-calendar-summary>div,.hi5-calendar-at-glance article,.hi5-calendar-info-card{break-inside:avoid}
 }
 </style>
+
+<style id="hi5-emergency-navigation-search-fix">
+/* Keep the drawer at the viewport edge; the legacy left:-300px rule must not survive. */
+.sidebar{left:0!important}
+.sidebar.is-open{left:0!important;transform:translateX(0)!important;visibility:visible!important}
+.sidebar:not(.is-open){transform:translateX(-110%)!important}
+.menu-toggle{z-index:2100!important;pointer-events:auto!important;touch-action:manipulation}
+.menu-backdrop{z-index:1998!important}
+</style>
 </head>
 
 <body>
@@ -4499,16 +4508,14 @@ function loadFileIndex(){
     console.error("Hi5 resource search index:",error);
   });
 }
-  window.onload = function(){
+  function hi5InitialiseHome(){
   loadStats();
   loadFileIndex();
-
-  // Return directly to the Primary folder when arriving from a Primary breadcrumb.
   const pageParams = new URLSearchParams(window.location.search);
-  if(pageParams.get("folder") === "Primary"){
-    openFolder("Primary");
-  }
-};
+  if(pageParams.get("folder") === "Primary") openFolder("Primary");
+}
+  if(document.readyState === "complete") hi5InitialiseHome();
+  else window.addEventListener("load", hi5InitialiseHome, {once:true});
 </script>
 
 
