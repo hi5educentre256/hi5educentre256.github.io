@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hi5-shell-v6';
+const CACHE_NAME = 'hi5-shell-v7';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/images/logo.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -18,9 +18,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && /\.pdf$/i.test(requestUrl.pathname)) {
     const path = decodeURIComponent(requestUrl.pathname).toLowerCase();
     const tertiary = path.includes('/tertiary/');
-    const textbook = /(^|\/)textbooks?(\/|$)/i.test(path) ||
-      /all[- ](?:p\d|senior[- ]?\d+)[- ]textbooks?/i.test(path) ||
-      /textbook|text book|\bbook\b/i.test(path);
+    const textbook = !tertiary && path.split('/').some(part => part.includes('textbook') || part.includes('text book'));
     const reader = new URL('/viewer/', self.location.origin);
     reader.searchParams.set('file', request.url);
     reader.searchParams.set('name', decodeURIComponent(requestUrl.pathname.split('/').pop() || 'Learning material'));
