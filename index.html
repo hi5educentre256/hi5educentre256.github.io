@@ -4070,15 +4070,25 @@ function hi5InlinePdfUrl(url){
     return url;
   }catch(e){return url;}
 }
+function hi5PdfAccess(url,name){
+  let path="";
+  try{path=decodeURIComponent(new URL(url,window.location.href).pathname).toLowerCase();}catch(e){}
+  const label=String(name||"").toLowerCase();
+  const tertiary=path.includes("/tertiary/");
+  const textbook=/(^|\\/)textbooks?(\\/|$)/i.test(path)||/all[- ](?:p\\d|senior[- ]?\\d+)[- ]textbooks?/i.test(path)||/textbook|text book|\\bbook\\b/i.test(path+" "+label);
+  return {textbook,full:tertiary||textbook,download:!textbook};
+}
 function viewPDF(url, name = "unknown"){
   if(typeof gtag==="function"){
     gtag('event', 'view_pdf', { file_name: name });
   }
-  // Open the Hi5 reader first. Downloading remains a separate learner action.
   const target=hi5InlinePdfUrl(url);
+  const access=hi5PdfAccess(target,name);
   const reader=new URL("/viewer/",window.location.origin);
   reader.searchParams.set("file",target);
   reader.searchParams.set("name",name||"Learning material");
+  reader.searchParams.set("mode",access.full?"full":"first");
+  reader.searchParams.set("download",access.download?"yes":"no");
   window.open(reader.toString(),"_blank","noopener");
 }
 
@@ -4407,7 +4417,7 @@ function searchAll(query){
   html+="<div class='hi5-search-results-heading'><span>RESOURCE LIBRARY</span><h2>"+(q?"Search results":"All learning materials")+"</h2><p>"+results.length.toLocaleString()+" matching PDF file"+(results.length===1?"":"s")+(results.length>shown.length?" · Showing the first "+shown.length:"")+"</p></div>";
   if(!shown.length)html+="<div class='hi5-search-empty'>No matching materials were found. Try searching by class, subject, resource type or part of the file name.</div>";
   shown.forEach((file,index)=>{
-    const textbook=/textbook|text book|\bbook\b/i.test(file.name);
+    const textbook=/textbook|text book|\bbook\b/i.test(file.name+" "+file.path)||/\/textbooks?\//i.test(file.path);
     html+="<article class='hi5-search-result'><div class='hi5-search-result-copy'><strong>"+hi5EscapeHTML(file.name)+"</strong><small>"+hi5EscapeHTML(file.path)+"</small></div><div class='hi5-search-result-actions'><button type='button' data-action='view' data-index='"+index+"'>View</button>"+(textbook?"<button type='button' class='order' data-action='order' data-index='"+index+"'>Order · UGX 10,000</button>":"<button type='button' data-action='download' data-index='"+index+"'>Download</button>")+"</div></article>";
   });
   if(results.length>shown.length)html+="<p class='hi5-search-limit'>Refine your search to narrow down the remaining "+(results.length-shown.length).toLocaleString()+" files.</p>";

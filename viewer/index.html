@@ -69,6 +69,8 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  const params=new URLSearchParams(location.search);
  const file=params.get("file");
  const name=params.get("name")||"Learning material";
+ const previewFirst=params.get("mode")==="first";
+ const allowDownload=params.get("download")!=="no";
  const title=document.getElementById("fileTitle");
  const status=document.getElementById("status");
  const paper=document.getElementById("paper");
@@ -84,15 +86,16 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  title.textContent=name;
  function showError(message){
   status.innerHTML="<h1>We couldn’t display this document</h1><p>"+message+"</p><p>You can try opening the original PDF directly or return to the Hi5 resource library.</p><a class='tool' href='/'>Return to Hi5</a>";
-  if(file){const link=document.createElement("a");link.href=file;link.target="_blank";link.rel="noopener";link.className="tool";link.textContent="Open original PDF";status.appendChild(document.createElement("br"));status.appendChild(link);}
+  if(file&&!previewFirst){const link=document.createElement("a");link.href=file;link.target="_blank";link.rel="noopener";link.className="tool";link.textContent="Open original PDF";status.appendChild(document.createElement("br"));status.appendChild(link);}
  }
  function setControls(enabled){
-  [prev,next,zoomOut,zoomIn,fit].forEach(el=>el.disabled=!enabled);
-  download.disabled=!file;
+  [zoomOut,zoomIn,fit].forEach(el=>el.disabled=!enabled);
+  prev.disabled=!enabled||previewFirst;next.disabled=!enabled||previewFirst;
+  pageInput.readOnly=previewFirst;download.disabled=!file||!allowDownload;download.hidden=!allowDownload;
  }
  function updateControls(){
-  pageInput.value=page;pageCount.textContent="of "+pdf.numPages;
-  prev.disabled=page<=1;next.disabled=page>=pdf.numPages;
+  pageInput.value=page;pageCount.textContent=previewFirst?("of "+pdf.numPages+" · Preview only"):("of "+pdf.numPages);
+  prev.disabled=previewFirst||page<=1;next.disabled=previewFirst||page>=pdf.numPages;
   zoomLabel.textContent=Math.round(scale*100)+"%";
  }
  async function renderPage(){
@@ -111,11 +114,12 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  }
  async function openDocument(){
   if(!file){showError("No document was specified. Return to the resource library and choose a PDF to view.");return;}
-  download.disabled=false;
-  download.addEventListener("click",function(){
+  download.disabled=!allowDownload;download.hidden=!allowDownload;
+  if(allowDownload)download.addEventListener("click",function(){
    const a=document.createElement("a");a.href=file;a.download=(name||"learning-material").replace(/[\\/:*?"<>|]+/g,"_");a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   });
   if(!window.pdfjsLib){
+   if(previewFirst){showError("The first-page preview could not load. Please refresh and try again.");return;}
    fallback.src=file;fallback.style.display="block";status.style.display="none";setControls(false);return;
   }
   try{
@@ -132,12 +136,13 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
    await renderPage();
   }catch(error){
    console.error("Hi5 PDF viewer:",error);
+   if(previewFirst){showError("The first-page preview could not load. Please refresh and try again.");return;}
    fallback.src=file;fallback.style.display="block";status.style.display="none";setControls(false);
   }
  }
- prev.addEventListener("click",()=>{if(page>1){page--;renderPage().catch(()=>{});}});
- next.addEventListener("click",()=>{if(pdf&&page<pdf.numPages){page++;renderPage().catch(()=>{});}});
- pageInput.addEventListener("change",()=>{if(!pdf)return;page=Math.max(1,Math.min(pdf.numPages,Number(pageInput.value)||1));renderPage().catch(()=>{});});
+ prev.addEventListener("click",()=>{if(!previewFirst&&page>1){page--;renderPage().catch(()=>{});}});
+ next.addEventListener("click",()=>{if(!previewFirst&&pdf&&page<pdf.numPages){page++;renderPage().catch(()=>{});}});
+ pageInput.addEventListener("change",()=>{if(!pdf||previewFirst)return;page=Math.max(1,Math.min(pdf.numPages,Number(pageInput.value)||1));renderPage().catch(()=>{});});
  zoomIn.addEventListener("click",()=>{if(pdf){scale=Math.min(3,scale+.15);renderPage().catch(()=>{});}});
  zoomOut.addEventListener("click",()=>{if(pdf){scale=Math.max(.45,scale-.15);renderPage().catch(()=>{});}});
  fit.addEventListener("click",async()=>{if(!pdf)return;const p=await pdf.getPage(page);const v=p.getViewport({scale:1});scale=Math.max(.45,Math.min(2,(window.innerWidth-24)/v.width));renderPage().catch(()=>{});});
