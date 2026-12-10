@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hi5-shell-v11';
+const CACHE_NAME = 'hi5-shell-v12';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/images/logo.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -19,8 +19,9 @@ self.addEventListener('fetch', event => {
     const reader = new URL('/viewer/', self.location.origin);
     reader.searchParams.set('file', request.url);
     reader.searchParams.set('name', decodeURIComponent(requestUrl.pathname.split('/').pop() || 'Learning material'));
-    reader.searchParams.set('mode', (tertiary || textbook) ? 'full' : 'first');
-    reader.searchParams.set('download', textbook ? 'no' : 'yes');
+    reader.searchParams.set('mode', 'full');
+    reader.searchParams.set('download', (textbook || tertiary) ? 'no' : 'yes');
+    if (tertiary) reader.searchParams.set('order', 'yes');
     event.respondWith(Response.redirect(reader.toString(), 302));
     return;
   }
