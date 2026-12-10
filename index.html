@@ -4085,7 +4085,7 @@ function hi5PdfAccess(url,name){
   const label=String(name||"").toLowerCase();
   const tertiary=path.includes("/tertiary/");
   const textbook=!tertiary && (path.split("/").some(part=>part.includes("textbook")||part.includes("text book")) || label.includes("textbook") || label.includes("text book"));
-  return {textbook,full:tertiary||textbook,download:!textbook};
+  return {textbook,tertiary,full:true,download:!textbook&&!tertiary};
 }
 function viewPDF(url, name = "unknown"){
   if(typeof gtag==="function"){
@@ -4096,8 +4096,9 @@ function viewPDF(url, name = "unknown"){
   const reader=new URL("/viewer/",window.location.origin);
   reader.searchParams.set("file",target);
   reader.searchParams.set("name",name||"Learning material");
-  reader.searchParams.set("mode",access.full?"full":"first");
+  reader.searchParams.set("mode","full");
   reader.searchParams.set("download",access.download?"yes":"no");
+  if(access.tertiary)reader.searchParams.set("order","yes");
   window.open(reader.toString(),"_blank","noopener");
 }
 
