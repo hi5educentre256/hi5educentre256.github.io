@@ -4074,10 +4074,12 @@ function viewPDF(url, name = "unknown"){
   if(typeof gtag==="function"){
     gtag('event', 'view_pdf', { file_name: name });
   }
-  // Convert GitHub raw-file URLs to the GitHub Pages URL so PDFs render
-  // in the browser's built-in viewer instead of being served as downloads.
+  // Open the Hi5 reader first. Downloading remains a separate learner action.
   const target=hi5InlinePdfUrl(url);
-  window.open(target, "_blank", "noopener");
+  const reader=new URL("/viewer/",window.location.origin);
+  reader.searchParams.set("file",target);
+  reader.searchParams.set("name",name||"Learning material");
+  window.open(reader.toString(),"_blank","noopener");
 }
 
 function openFile(url){
@@ -4086,14 +4088,17 @@ function openFile(url){
 }
 /* DOWNLOAD */
 function downloadPDF(url, name = "unknown"){
-  gtag('event', 'download_pdf', {
-    file_name: name
-  });
-
-  let a = document.createElement("a");
-  a.href = url;
-  a.target = "_blank";
+  if(typeof gtag==="function"){
+    gtag('event', 'download_pdf', { file_name: name });
+  }
+  const target=hi5InlinePdfUrl(url);
+  const a=document.createElement("a");
+  a.href=target;
+  a.download=(name||"learning-material").replace(/[\\/:*?"<>|]+/g,"_");
+  a.rel="noopener";
+  document.body.appendChild(a);
   a.click();
+  a.remove();
 }
   function requestTextbook(file){
   let msg = "Hello, I would like to purchase the digital PDF (soft copy) of: " + file +
