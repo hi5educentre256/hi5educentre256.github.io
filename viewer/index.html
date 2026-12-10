@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4e">
+<meta name="description" content="Read Hi5 Education Centre learning materials in the online PDF viewer.">
+<title>Hi5 Reader | Hi5 Education Centre</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+:root{color-scheme:light;--navy:#102b4e;--teal:#168875;--gold:#e8c98d;--ink:#1b3045;--muted:#65778a;--line:#dce5ec;--surface:#fff;--canvas:#e9eef2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--canvas)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;box-shadow:0 4px 16px #0b203b25}
+.top-inner{max-width:1400px;margin:auto;min-height:66px;padding:10px 20px;display:flex;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;min-width:190px;text-decoration:none;color:#fff}
+.brand img{width:39px;height:39px;object-fit:contain;background:#fff;border-radius:9px}
+.brand strong{display:block;font-size:14px;letter-spacing:.1px}.brand small{display:block;color:#cbdce8;font-size:10px;margin-top:3px}
+.file-title{min-width:0;flex:1;text-align:center;font-size:13px;font-weight:700;overflow-wrap:anywhere;color:#eaf1f6}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid #ffffff40;border-radius:9px;padding:9px 12px;background:#ffffff12;color:#fff;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ffffff25}.btn.primary{background:var(--gold);border-color:var(--gold);color:#19334b}.btn:disabled{opacity:.4;cursor:not-allowed}
+.toolbar{position:sticky;top:66px;z-index:9;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;flex-wrap:wrap}
+.tool{border:1px solid var(--line);border-radius:8px;background:#fff;color:#284057;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.tool:hover{border-color:#9abbb8;background:#f4faf8}.tool:disabled{opacity:.4;cursor:not-allowed}
+.page-indicator{display:flex;align-items:center;gap:6px;color:#42576a;font-size:12px;font-weight:700}
+.page-indicator input{width:54px;border:1px solid var(--line);border-radius:7px;padding:7px;text-align:center;font:inherit}
+#zoomLabel{min-width:43px;text-align:center;font-size:12px;color:#526579;font-weight:700}
+.stage{max-width:1400px;margin:22px auto 50px;padding:0 18px;display:flex;justify-content:center;align-items:flex-start;min-height:65vh}
+.paper{position:relative;background:#fff;min-height:240px;max-width:100%;box-shadow:0 5px 24px #162d4225;display:flex;justify-content:center;align-items:flex-start}
+#pdfCanvas{display:block;max-width:100%;height:auto}
+.status{margin:10vh auto 0;max-width:560px;padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #102b4e0c}
+.status h1{font-size:21px;margin:0 0 9px;color:var(--navy)}.status p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 16px}
+.spinner{width:30px;height:30px;margin:0 auto 14px;border:3px solid #dce9e8;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fallback{display:none;width:min(100%,1100px);height:80vh;border:0;background:#fff}
+.reader-footer{text-align:center;color:#738294;font-size:11px;padding:0 15px 22px}
+body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .stage{margin:0 auto;padding:0;min-height:100vh}body.fullscreen .paper{box-shadow:none}
+@media(max-width:760px){.top-inner{padding:9px 12px;gap:8px;flex-wrap:wrap}.brand{min-width:0;flex:1}.brand img{width:34px;height:34px}.brand strong{font-size:12px}.brand small{font-size:9px}.file-title{order:3;flex-basis:100%;text-align:left;font-size:11px}.actions{gap:5px}.btn{padding:8px 9px;font-size:11px}.toolbar{top:0;gap:6px;padding:9px 7px}.tool{padding:8px 9px}.stage{padding:0 6px;margin:12px auto 28px}.paper{width:100%;overflow:hidden}.status{margin:8vh 12px 0;padding:22px 17px}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <a class="brand" href="/" aria-label="Return to Hi5 Education Centre"><img src="/images/logo.png" alt=""><span><strong>Hi5 Education Centre</strong><small>Learn Today, Lead Tomorrow</small></span></a>
+  <div class="file-title" id="fileTitle">Learning material</div>
+  <div class="actions"><a class="btn" href="/">← Hi5 Home</a><button class="btn primary" id="downloadBtn" type="button" disabled>↓ Download</button></div>
+ </div>
+</header>
+<nav class="toolbar" aria-label="PDF controls">
+ <button class="tool" id="prevBtn" type="button" disabled>← Previous</button>
+ <label class="page-indicator">Page <input id="pageNumber" type="number" min="1" value="1" aria-label="Current page"> <span id="pageCount">of —</span></label>
+ <button class="tool" id="nextBtn" type="button" disabled>Next →</button>
+ <button class="tool" id="zoomOut" type="button" disabled aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button class="tool" id="zoomIn" type="button" disabled aria-label="Zoom in">+</button>
+ <button class="tool" id="fitBtn" type="button" disabled>Fit width</button>
+ <button class="tool" id="fullBtn" type="button">Full screen</button>
+</nav>
+<main class="stage">
+ <section class="status" id="status" role="status" aria-live="polite"><div class="spinner"></div><h1>Preparing your document</h1><p>Hi5 is opening your learning material. Please wait.</p></section>
+ <div class="paper" id="paper" hidden><canvas id="pdfCanvas" aria-label="PDF page"></canvas></div>
+ <iframe id="fallback" title="PDF document viewer"></iframe>
+</main>
+<footer class="reader-footer">Hi5 Education Centre · Learn Today, Lead Tomorrow</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+ "use strict";
+ const params=new URLSearchParams(location.search);
+ const file=params.get("file");
+ const name=params.get("name")||"Learning material";
+ const title=document.getElementById("fileTitle");
+ const status=document.getElementById("status");
+ const paper=document.getElementById("paper");
+ const canvas=document.getElementById("pdfCanvas");
+ const ctx=canvas.getContext("2d");
+ const fallback=document.getElementById("fallback");
+ const pageInput=document.getElementById("pageNumber");
+ const pageCount=document.getElementById("pageCount");
+ const prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn");
+ const zoomOut=document.getElementById("zoomOut"),zoomIn=document.getElementById("zoomIn"),fit=document.getElementById("fitBtn");
+ const zoomLabel=document.getElementById("zoomLabel"),download=document.getElementById("downloadBtn");
+ let pdf=null,page=1,scale=1,renderTask=null,baseScale=1;
+ title.textContent=name;
+ function showError(message){
+  status.innerHTML="<h1>We couldn’t display this document</h1><p>"+message+"</p><p>You can try opening the original PDF directly or return to the Hi5 resource library.</p><a class='tool' href='/'>Return to Hi5</a>";
+  if(file){const link=document.createElement("a");link.href=file;link.target="_blank";link.rel="noopener";link.className="tool";link.textContent="Open original PDF";status.appendChild(document.createElement("br"));status.appendChild(link);}
+ }
+ function setControls(enabled){
+  [prev,next,zoomOut,zoomIn,fit].forEach(el=>el.disabled=!enabled);
+  download.disabled=!file;
+ }
+ function updateControls(){
+  pageInput.value=page;pageCount.textContent="of "+pdf.numPages;
+  prev.disabled=page<=1;next.disabled=page>=pdf.numPages;
+  zoomLabel.textContent=Math.round(scale*100)+"%";
+ }
+ async function renderPage(){
+  if(!pdf)return;
+  if(renderTask){try{renderTask.cancel();}catch(e){}}
+  const current=await pdf.getPage(page);
+  const viewport=current.getViewport({scale:scale});
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);
+  canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+  paper.style.width=Math.floor(viewport.width)+"px";paper.hidden=false;
+  const transform=dpr!==1?[dpr,0,0,dpr,0,0]:null;
+  renderTask=current.render({canvasContext:ctx,viewport:viewport,transform:transform});
+  try{await renderTask.promise;}catch(e){if(e&&e.name!=="RenderingCancelledException")throw e;}
+  updateControls();
+ }
+ async function openDocument(){
+  if(!file){showError("No document was specified. Return to the resource library and choose a PDF to view.");return;}
+  download.disabled=false;
+  download.addEventListener("click",function(){
+   const a=document.createElement("a");a.href=file;a.download=(name||"learning-material").replace(/[\\/:*?"<>|]+/g,"_");a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  });
+  if(!window.pdfjsLib){
+   fallback.src=file;fallback.style.display="block";status.style.display="none";setControls(false);return;
+  }
+  try{
+   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   const loading=pdfjsLib.getDocument({url:file});
+   pdf=await loading.promise;
+   pageCount.textContent="of "+pdf.numPages;
+   status.style.display="none";setControls(true);
+   const first=await pdf.getPage(1);
+   const initial=first.getViewport({scale:1});
+   const available=Math.max(280,Math.min(window.innerWidth-36,1100));
+   baseScale=Math.min(1.35,available/initial.width);
+   scale=baseScale;
+   await renderPage();
+  }catch(error){
+   console.error("Hi5 PDF viewer:",error);
+   fallback.src=file;fallback.style.display="block";status.style.display="none";setControls(false);
+  }
+ }
+ prev.addEventListener("click",()=>{if(page>1){page--;renderPage().catch(()=>{});}});
+ next.addEventListener("click",()=>{if(pdf&&page<pdf.numPages){page++;renderPage().catch(()=>{});}});
+ pageInput.addEventListener("change",()=>{if(!pdf)return;page=Math.max(1,Math.min(pdf.numPages,Number(pageInput.value)||1));renderPage().catch(()=>{});});
+ zoomIn.addEventListener("click",()=>{if(pdf){scale=Math.min(3,scale+.15);renderPage().catch(()=>{});}});
+ zoomOut.addEventListener("click",()=>{if(pdf){scale=Math.max(.45,scale-.15);renderPage().catch(()=>{});}});
+ fit.addEventListener("click",async()=>{if(!pdf)return;const p=await pdf.getPage(page);const v=p.getViewport({scale:1});scale=Math.max(.45,Math.min(2,(window.innerWidth-24)/v.width));renderPage().catch(()=>{});});
+ document.getElementById("fullBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){document.body.classList.toggle("fullscreen");}});
+ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen",!!document.fullscreenElement));
+ let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdf){const old=scale;scale=Math.min(old,Math.max(.45,(window.innerWidth-24)/canvas.width* (window.devicePixelRatio||1)));renderPage().catch(()=>{});}},180);});
+ openDocument();
+})();
+</script>
+</body>
+</html>
