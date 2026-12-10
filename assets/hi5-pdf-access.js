@@ -7,7 +7,7 @@
   const tertiary=path.includes("/tertiary/");
   const lowerLabel=String(label||"").toLowerCase();
   const textbook=!tertiary && (path.split("/").some(part=>part.includes("textbook")||part.includes("text book")) || lowerLabel.includes("textbook") || lowerLabel.includes("text book"));
-  return {full:tertiary||textbook,download:!textbook};
+  return {tertiary,textbook,full:true,download:!textbook&&!tertiary};
  }
  document.addEventListener("click",function(event){
   const el=event.target.closest&&event.target.closest("a[href],button[data-pdf]");
@@ -30,7 +30,7 @@
   event.preventDefault();event.stopImmediatePropagation();
   const reader=new URL("/viewer/",location.origin);
   reader.searchParams.set("file",url);reader.searchParams.set("name",label);
-  reader.searchParams.set("mode",rule.full?"full":"first");reader.searchParams.set("download",rule.download?"yes":"no");
+  reader.searchParams.set("mode","full");reader.searchParams.set("download",rule.download?"yes":"no");if(rule.tertiary)reader.searchParams.set("order","yes");
   window.open(reader.toString(),"_blank","noopener");
  },true);
 })();
