@@ -45,7 +45,7 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  <div class="top-inner">
   <a class="brand" href="/" aria-label="Return to Hi5 Education Centre"><img src="/images/logo.png" alt=""><span><strong>Hi5 Education Centre</strong><small>Learn Today, Lead Tomorrow</small></span></a>
   <div class="file-title" id="fileTitle">Learning material</div>
-  <div class="actions"><a class="btn" href="/">← Hi5 Home</a><button class="btn primary" id="downloadBtn" type="button" disabled>↓ Download</button></div>
+  <div class="actions"><a class="btn" href="/">← Hi5 Home</a><button class="btn" id="orderBtn" type="button" hidden>Order</button><button class="btn primary" id="downloadBtn" type="button" disabled>↓ Download</button></div>
  </div>
 </header>
 <nav class="toolbar" aria-label="PDF controls">
@@ -69,8 +69,11 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  const params=new URLSearchParams(location.search);
  const file=params.get("file");
  const name=params.get("name")||"Learning material";
- const previewFirst=params.get("mode")==="first";
- const allowDownload=params.get("download")!=="no";
+ const previewFirst=false;
+ let isTertiary=false;
+ try{isTertiary=decodeURIComponent(new URL(file,location.href).pathname).toLowerCase().includes("/tertiary/");}catch(e){}
+ const allowDownload=params.get("download")!=="no"&&!isTertiary;
+ const orderButton=document.getElementById("orderBtn");
  const title=document.getElementById("fileTitle");
  const status=document.getElementById("status");
  const paper=document.getElementById("paper");
@@ -84,6 +87,13 @@ body.fullscreen .topbar,body.fullscreen .toolbar{display:none}body.fullscreen .s
  const zoomLabel=document.getElementById("zoomLabel"),download=document.getElementById("downloadBtn");
  let pdf=null,page=1,scale=1,renderTask=null,baseScale=1;
  title.textContent=name;
+ if(isTertiary&&orderButton){
+  orderButton.hidden=false;
+  orderButton.addEventListener("click",function(){
+   const message="Hello, I would like to order the Tertiary learning material: "+name+". Please share the ordering and payment instructions.";
+   window.open("https://wa.me/256702234701?text="+encodeURIComponent(message),"_blank","noopener");
+  });
+ }
  function showError(message){
   status.innerHTML="<h1>We couldn’t display this document</h1><p>"+message+"</p><p>You can try opening the original PDF directly or return to the Hi5 resource library.</p><a class='tool' href='/'>Return to Hi5</a>";
   if(file&&!previewFirst){const link=document.createElement("a");link.href=file;link.target="_blank";link.rel="noopener";link.className="tool";link.textContent="Open original PDF";status.appendChild(document.createElement("br"));status.appendChild(link);}
