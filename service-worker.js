@@ -15,12 +15,12 @@ self.addEventListener('fetch', event => {
 
   // Route direct PDF page navigations through the branded Hi5 reader.
   // Download links (request.mode !== navigate) are left untouched.
-  if (request.mode === 'navigate' && /\\.pdf$/i.test(requestUrl.pathname)) {
+  if (request.mode === 'navigate' && /\.pdf$/i.test(requestUrl.pathname)) {
     const path = decodeURIComponent(requestUrl.pathname).toLowerCase();
     const tertiary = path.includes('/tertiary/');
-    const textbook = /(^|\\/)textbooks?(\\/|$)/i.test(path) ||
-      /all[- ](?:p\\d|senior[- ]?\\d+)[- ]textbooks?/i.test(path) ||
-      /textbook|text book|\\bbook\\b/i.test(path);
+    const textbook = /(^|\/)textbooks?(\/|$)/i.test(path) ||
+      /all[- ](?:p\d|senior[- ]?\d+)[- ]textbooks?/i.test(path) ||
+      /textbook|text book|\bbook\b/i.test(path);
     const reader = new URL('/viewer/', self.location.origin);
     reader.searchParams.set('file', request.url);
     reader.searchParams.set('name', decodeURIComponent(requestUrl.pathname.split('/').pop() || 'Learning material'));
