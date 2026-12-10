@@ -4071,16 +4071,12 @@ function hi5InlinePdfUrl(url){
   }catch(e){return url;}
 }
 function viewPDF(url, name = "unknown"){
-  gtag('event', 'view_pdf', { file_name: name });
-  let target=url;
-  try{
-    const parsed=new URL(url,window.location.href);
-    if(parsed.hostname!=="raw.githubusercontent.com"){
-      target=hi5InlinePdfUrl(url);
-    }
-  }catch(e){
-    target=hi5InlinePdfUrl(url);
+  if(typeof gtag==="function"){
+    gtag('event', 'view_pdf', { file_name: name });
   }
+  // Convert GitHub raw-file URLs to the GitHub Pages URL so PDFs render
+  // in the browser's built-in viewer instead of being served as downloads.
+  const target=hi5InlinePdfUrl(url);
   window.open(target, "_blank", "noopener");
 }
 
