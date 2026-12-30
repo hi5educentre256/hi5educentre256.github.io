@@ -1,8 +1,8 @@
 # Hi5 Education Centre PDF branding preview: preserves source files and writes a separate copy.\nfrom pathlib import Path
 import fitz
 
-SOURCE = Path("Nursery/Baby-Class/Lesson-Notes/Hi5 READING BABY NOTES  TERM 1 2026.pdf")
-OUTPUT = Path("branded-preview/Hi5 READING BABY NOTES TERM 1 2026 - BRANDED PREVIEW.pdf")
+SOURCE = Path("Nursery/Baby-Class/Lesson-Notes/baby English notes I-III.pdf")
+OUTPUT = Path("branded-preview/baby English notes I-III - BRANDED PREVIEW.pdf")
 
 TITLE = "HI5 EDUCATION CENTRE"
 MOTTO = "Learn Today, Lead Tomorrow"
@@ -32,7 +32,7 @@ def main():
 
     doc.set_metadata({
         **doc.metadata,
-        "title": "Hi5 Education Centre - Reading Baby Notes Term 1 2026",
+        "title": "Hi5 Education Centre - Baby English Notes I-III",
         "author": "Hi5 Education Centre",
         "subject": "Hi5 Education Centre branded learning material",
     })
