@@ -1,4 +1,4 @@
-from pathlib import Path
+# Hi5 Education Centre PDF branding preview: preserves source files and writes a separate copy.\nfrom pathlib import Path
 import fitz
 
 SOURCE = Path("Nursery/Baby-Class/Lesson-Notes/Hi5 READING BABY NOTES  TERM 1 2026.pdf")
@@ -19,27 +19,16 @@ def main():
 
     for index, page in enumerate(doc):
         rect = page.rect
-        # Text is placed in the page margins without drawing opaque boxes,
-        # so the original PDF artwork and text remain visible and unchanged.
         if index == 0:
-            page.insert_text(
-                (36, 23), TITLE, fontname="hebo", fontsize=13,
-                color=(0.08, 0.18, 0.34), overlay=True
-            )
-            page.insert_text(
-                (36, 38), MOTTO, fontname="heit", fontsize=8.5,
-                color=(0.25, 0.30, 0.38), overlay=True
-            )
-
-        page.draw_line(
-            fitz.Point(36, rect.height - 27),
-            fitz.Point(rect.width - 36, rect.height - 27),
-            color=(0.65, 0.69, 0.74), width=0.5, overlay=True
-        )
-        page.insert_text(
-            (36, rect.height - 14), CONTACT, fontname="helv",
-            fontsize=7, color=(0.12, 0.18, 0.25), overlay=True
-        )
+            page.insert_text((36, 23), TITLE, fontname="hebo", fontsize=13,
+                             color=(0.08, 0.18, 0.34), overlay=True)
+            page.insert_text((36, 38), MOTTO, fontname="heit", fontsize=8.5,
+                             color=(0.25, 0.30, 0.38), overlay=True)
+        page.draw_line(fitz.Point(36, rect.height - 27),
+                       fitz.Point(rect.width - 36, rect.height - 27),
+                       color=(0.65, 0.69, 0.74), width=0.5, overlay=True)
+        page.insert_text((36, rect.height - 14), CONTACT, fontname="helv",
+                         fontsize=7, color=(0.12, 0.18, 0.25), overlay=True)
 
     doc.set_metadata({
         **doc.metadata,
