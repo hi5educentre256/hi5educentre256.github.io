@@ -1,0 +1,38 @@
+name: Hi5 PDF branding test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pdf-branding-test.yml"
+      - "scripts/brand_sample_pdf.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  brand-one-sample:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF library
+        run: python -m pip install --upgrade pymupdf
+
+      - name: Add Hi5 branding to the sample PDF
+        run: python scripts/brand_sample_pdf.py
+
+      - name: Commit branded preview (keep original unchanged)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "branded-preview/Hi5-Reading-Baby-Notes-Term-1-2026-Branded.pdf"
+          git commit -m "Add Hi5-branded sample PDF preview" || echo "No changes to commit"
+          git push
