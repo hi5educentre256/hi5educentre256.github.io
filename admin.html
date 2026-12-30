@@ -244,6 +244,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let calendarItems = [];
   let radioItems = [];
   let websiteSettings = {};
+  let currentAdminRole = "owner";
 
   function showNotice(id, message, type) {
     const el = $(id);
@@ -263,16 +264,30 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   async function verifyAdmin() {
     const { data: { session } } = await client.auth.getSession();
     if (!session) { setLoggedIn(false); return false; }
-    const { data, error } = await client.rpc("is_admin");
-    if (error || data !== true) {
+    const { data: materialAllowed, error: materialError } = await client.rpc("is_material_admin");
+    if (materialError || materialAllowed !== true) {
       await client.auth.signOut();
       setLoggedIn(false);
       showNotice("loginNotice", "This account is not authorised to use the Hi5 administrator dashboard.", "error");
       return false;
     }
+    const { data: ownerAllowed, error: ownerError } = await client.rpc("is_admin");
+    currentAdminRole = !ownerError && ownerAllowed === true ? "owner" : "materials";
     setLoggedIn(true);
-    await loadAnnouncements();
-    await loadTV();
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      button.classList.toggle("hidden", currentAdminRole !== "owner" && button.dataset.page !== "materials");
+    });
+    $("dashboardView").querySelector(".intro h1").textContent =
+      currentAdminRole === "owner" ? "Welcome to your dashboard" : "Learning materials uploader";
+    $("dashboardView").querySelector(".intro p").textContent =
+      currentAdminRole === "owner" ? "Manage website updates and learning services from one place." : "Upload, organise and update Hi5 learning materials.";
+    if (currentAdminRole === "owner") {
+      await loadAnnouncements();
+      await loadTV();
+      openPage("announcements");
+    } else {
+      openPage("materials");
+    }
     return true;
   }
   $("loginForm").addEventListener("submit", async event => {
@@ -894,6 +909,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   $("reloadSettingsBtn").addEventListener("click",loadWebsiteSettings);
 
   function openPage(page) {
+    if (currentAdminRole !== "owner" && page !== "materials") return;
     document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.page === page));
     const isAnnouncements = page === "announcements";
     const isMaterials = page === "materials";
