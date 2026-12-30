@@ -1,4 +1,4 @@
-name: Hi5 PDF branding preview
+name: Hi5 PDF branding
 
 on:
   push:
@@ -7,13 +7,14 @@ on:
       - ".github/workflows/hi5-pdf-branding-preview.yml"
       - "scripts/brand_pdf_preview.py"
       - "Nursery/Baby-Class/Lesson-Notes/Hi5 READING BABY NOTES  TERM 1 2026.pdf"
+      - "Nursery/Baby-Class/Lesson-Notes/baby English notes I-III.pdf"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  brand-sample:
+  brand-originals:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,17 +28,17 @@ jobs:
       - name: Install PDF library
         run: python -m pip install --disable-pip-version-check pymupdf
 
-      - name: Create branded sample PDF
+      - name: Add branding to original PDFs
         run: python scripts/brand_pdf_preview.py
 
-      - name: Commit branded preview
+      - name: Commit updated original PDFs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "branded-preview/Hi5 READING BABY NOTES TERM 1 2026 - BRANDED PREVIEW.pdf"
+          git add "Nursery/Baby-Class/Lesson-Notes/Hi5 READING BABY NOTES  TERM 1 2026.pdf" "Nursery/Baby-Class/Lesson-Notes/baby English notes I-III.pdf"
           if git diff --cached --quiet; then
-            echo "No preview changes to commit."
+            echo "No PDF changes to commit."
             exit 0
           fi
-          git commit -m "Add Hi5 branded PDF preview"
+          git commit -m "Add Hi5 header and email footer to original PDFs"
           git push
