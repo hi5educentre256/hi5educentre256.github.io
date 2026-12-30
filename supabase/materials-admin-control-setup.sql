@@ -1,0 +1,104 @@
+-- Hi5 Education Centre: owner controls for materials administrators
+-- Run once in Supabase SQL Editor after materials-admin-setup.sql.
+-- Assistant accounts must first be created in Supabase Authentication > Users.
+
+alter table public.hi5_material_admins
+  add column if not exists email text,
+  add column if not exists is_active boolean not null default true;
+
+-- Backfill emails for any existing materials-admin rows.
+update public.hi5_material_admins a
+set email = u.email
+from auth.users u
+where u.id = a.user_id and a.email is null;
+
+-- Only the existing Hi5 owner/admin can list or change assistant records.
+drop policy if exists "Hi5 owners can view materials admins" on public.hi5_material_admins;
+create policy "Hi5 owners can view materials admins"
+on public.hi5_material_admins for select to authenticated
+using (public.is_admin());
+
+create or replace function public.is_material_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(public.is_admin(), false)
+      or exists (
+        select 1
+        from public.hi5_material_admins a
+        where a.user_id = (select auth.uid())
+          and a.is_active = true
+      );
+$$;
+
+revoke all on function public.is_material_admin() from public, anon;
+grant execute on function public.is_material_admin() to authenticated;
+
+create or replace function public.manage_hi5_material_admin(
+  p_email text,
+  p_action text
+)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid;
+  v_email text;
+begin
+  if not coalesce(public.is_admin(), false) then
+    raise exception 'Only the Hi5 owner can manage materials administrators.';
+  end if;
+
+  v_email := lower(trim(p_email));
+  if v_email = '' or v_email is null then
+    raise exception 'Enter an assistant email address.';
+  end if;
+
+  select u.id into v_user_id
+  from auth.users u
+  where lower(u.email) = v_email
+  limit 1;
+
+  if v_user_id is null then
+    raise exception 'No Supabase Auth user was found for this email. Create or invite the user in Authentication > Users first.';
+  end if;
+
+  if v_email = lower(coalesce((select u.email from auth.users u where u.id = auth.uid()), '')) then
+    raise exception 'The owner account cannot be added as a materials-only administrator.';
+  end if;
+
+  if p_action = 'approve' then
+    insert into public.hi5_material_admins(user_id, email, is_active)
+    values (v_user_id, v_email, true)
+    on conflict (user_id) do update
+      set email = excluded.email, is_active = true;
+    return 'Materials administrator approved and activated.';
+  elsif p_action = 'pause' then
+    update public.hi5_material_admins
+    set is_active = false, email = v_email
+    where user_id = v_user_id;
+    if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
+    return 'Materials administrator paused. Further materials access is blocked.';
+  elsif p_action = 'reactivate' then
+    update public.hi5_material_admins
+    set is_active = true, email = v_email
+    where user_id = v_user_id;
+    if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
+    return 'Materials administrator access reactivated.';
+  elsif p_action = 'remove' then
+    delete from public.hi5_material_admins where user_id = v_user_id;
+    if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
+    return 'Materials administrator permission removed.';
+  else
+    raise exception 'Unsupported administrator action.';
+  end if;
+end;
+$$;
+
+revoke all on function public.manage_hi5_material_admin(text, text) from public, anon;
+grant execute on function public.manage_hi5_material_admin(text, text) to authenticated;
