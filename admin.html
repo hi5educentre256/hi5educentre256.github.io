@@ -73,6 +73,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
         <div class="side-label">ADMIN MENU</div>
         <button class="nav-btn active" data-page="announcements"><span class="ico">▣</span>Announcements</button>
         <button class="nav-btn" data-page="materials"><span class="ico">▤</span>Learning materials</button>
+        <button class="nav-btn" data-page="admins"><span class="ico">♙</span>Materials administrators</button>
         <button class="nav-btn" data-page="tv"><span class="ico">▷</span>Hi5 TV</button>
         <button class="nav-btn" data-page="radio"><span class="ico">♫</span>Hi5 Radio</button>
         <button class="nav-btn" data-page="calendar"><span class="ico">▦</span>Academic calendar</button>
@@ -127,6 +128,17 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
               <div id="materialList" class="list"><div class="empty">Enter a class and subject, then tap Refresh.</div></div>
             </div>
           </div>
+        </div>
+        <div id="adminsPage" class="hidden">
+          <div class="content-head"><div><h2>Materials administrators</h2><p>Approve assistants and control their access to learning-material uploads.</p></div><button id="refreshAdminsBtn" class="btn btn-quiet" type="button">Refresh</button></div>
+          <form id="addMaterialAdminForm" class="panel" style="padding:17px;box-shadow:none;max-width:620px">
+            <h3 style="margin:0;color:var(--navy);font-size:15px">Approve an assistant</h3>
+            <p class="upload-help">First create or invite the person in Supabase Authentication → Users. Then enter the same email here to approve materials-only access.</p>
+            <div class="field"><label for="newMaterialAdminEmail">Assistant email</label><input id="newMaterialAdminEmail" type="email" required placeholder="assistant@example.com"></div>
+            <button class="btn btn-primary" type="submit">Approve access</button>
+            <div id="adminsNotice" class="notice" role="status"></div>
+          </form>
+          <div style="margin-top:20px"><h3 style="color:var(--navy);font-size:15px">Registered assistants</h3><div id="materialsAdminsList" class="list"><div class="empty">Loading administrator accounts…</div></div></div>
         </div>
         <div id="tvPage" class="hidden">
           <div class="content-head"><div><h2>Hi5 TV</h2><p>Add a video and choose its section. It will appear inside that same Hi5 TV section alongside the existing videos.</p></div></div>
@@ -908,11 +920,57 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   });
   $("reloadSettingsBtn").addEventListener("click",loadWebsiteSettings);
 
+  async function loadMaterialAdmins() {
+    const list = $("materialsAdminsList");
+    list.innerHTML = '<div class="empty">Loading administrator accounts…</div>';
+    const {data,error} = await client.from("hi5_material_admins").select("email,is_active,created_at").order("created_at",{ascending:false});
+    if(error) {
+      list.innerHTML = '<div class="empty">Could not load administrators: '+escapeHtml(error.message)+'</div>';
+      return;
+    }
+    if(!data || !data.length) {
+      list.innerHTML = '<div class="empty">No materials administrators have been approved yet.</div>';
+      return;
+    }
+    list.innerHTML = data.map(item => {
+      const email = escapeHtml(item.email || "Email unavailable");
+      const active = item.is_active === true;
+      return '<article class="announcement"><div class="announcement-top"><div><h4>'+email+'</h4><p>Materials uploading access</p></div><span class="pill '+(active?'live':'draft')+'">'+(active?'Active':'Paused')+'</span></div><div class="actions">'+
+        (active?'<button class="btn btn-quiet" type="button" data-admin-action="pause" data-admin-email="'+email+'">Pause access</button>':'<button class="btn btn-primary" type="button" data-admin-action="reactivate" data-admin-email="'+email+'">Reactivate</button>')+
+        '<button class="btn btn-danger" type="button" data-admin-action="remove" data-admin-email="'+email+'">Remove access</button></div></article>';
+    }).join("");
+    list.querySelectorAll("[data-admin-action]").forEach(button => button.addEventListener("click", async () => {
+      const action = button.dataset.adminAction;
+      const email = button.dataset.adminEmail;
+      const prompt = action === "pause" ? "Pause materials access for "+email+"?" : action === "remove" ? "Remove materials-admin permission for "+email+"?" : "Reactivate materials access for "+email+"?";
+      if(!confirm(prompt)) return;
+      button.disabled = true;
+      const {data,error:rpcError} = await client.rpc("manage_hi5_material_admin",{p_email:email,p_action:action});
+      if(rpcError) { showNotice("adminsNotice",rpcError.message,"error"); button.disabled=false; return; }
+      showNotice("adminsNotice",data || "Administrator access updated.","success");
+      await loadMaterialAdmins();
+    }));
+  }
+  $("addMaterialAdminForm").addEventListener("submit",async event => {
+    event.preventDefault();
+    const email = $("newMaterialAdminEmail").value.trim();
+    const button = $("addMaterialAdminForm").querySelector('button[type="submit"]');
+    button.disabled = true; button.textContent = "Approving…";
+    const {data,error} = await client.rpc("manage_hi5_material_admin",{p_email:email,p_action:"approve"});
+    button.disabled = false; button.textContent = "Approve access";
+    if(error) { showNotice("adminsNotice",error.message,"error"); return; }
+    $("addMaterialAdminForm").reset();
+    showNotice("adminsNotice",data || "Assistant approved.","success");
+    await loadMaterialAdmins();
+  });
+  $("refreshAdminsBtn").addEventListener("click",loadMaterialAdmins);
+
   function openPage(page) {
     if (currentAdminRole !== "owner" && page !== "materials") return;
     document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.page === page));
     const isAnnouncements = page === "announcements";
     const isMaterials = page === "materials";
+    const isAdmins = page === "admins";
     const isTV = page === "tv";
     const isRadio = page === "radio";
     const isCalendar = page === "calendar";
@@ -920,12 +978,14 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     const isSettings = page === "settings";
     $("announcementsPage").classList.toggle("hidden", !isAnnouncements);
     $("materialsPage").classList.toggle("hidden", !isMaterials);
+    $("adminsPage").classList.toggle("hidden", !isAdmins);
     $("tvPage").classList.toggle("hidden", !isTV);
     $("radioPage").classList.toggle("hidden", !isRadio);
     $("calendarPage").classList.toggle("hidden", !isCalendar);
     $("onlinePage").classList.toggle("hidden", !isOnline);
     $("websiteSettingsPage").classList.toggle("hidden", !isSettings);
     if (isMaterials) refreshMaterials();
+    if (isAdmins && currentAdminRole === "owner") loadMaterialAdmins();
     if (isTV) loadTV();
     if (isRadio) loadRadio();
     if (isCalendar) loadCalendar();
