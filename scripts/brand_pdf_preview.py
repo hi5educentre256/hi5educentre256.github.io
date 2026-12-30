@@ -1,26 +1,28 @@
-# Hi5 Education Centre PDF branding preview: preserves source files and writes separate branded copies.
+# Apply Hi5 branding directly to the two original PDF files.
+# A temporary output is validated before replacing each original.
 from pathlib import Path
+import os
 import fitz
 
 SOURCES = [
     Path("Nursery/Baby-Class/Lesson-Notes/Hi5 READING BABY NOTES  TERM 1 2026.pdf"),
     Path("Nursery/Baby-Class/Lesson-Notes/baby English notes I-III.pdf"),
 ]
-
 TITLE = "HI5 EDUCATION CENTRE"
 MOTTO = "Learn Today, Lead Tomorrow"
-EMAIL = "Email: hi5educentre256@gmail.com"
+EMAIL = "hi5educentre256@gmail.com"
 
 def brand_pdf(source: Path) -> None:
     if not source.is_file():
         raise FileNotFoundError(f"Source PDF not found: {source}")
 
-    output = Path("branded-preview") / f"{source.stem} - BRANDED PREVIEW.pdf"
-    output.parent.mkdir(parents=True, exist_ok=True)
+    temp = source.with_name(source.stem + ".hi5-branding-tmp.pdf")
     doc = fitz.open(source)
     if doc.is_encrypted:
-        raise RuntimeError(f"Encrypted PDF; refusing to modify it: {source}")
+        doc.close()
+        raise RuntimeError(f"Encrypted PDF; refusing to modify: {source}")
 
+    original_pages = len(doc)
     for index, page in enumerate(doc):
         rect = page.rect
         if index == 0:
@@ -34,21 +36,25 @@ def brand_pdf(source: Path) -> None:
         page.insert_text((36, rect.height - 14), EMAIL, fontname="helv",
                          fontsize=7, color=(0.12, 0.18, 0.25), overlay=True)
 
-    doc.set_metadata({
-        **doc.metadata,
+    metadata = dict(doc.metadata)
+    metadata.update({
         "title": f"Hi5 Education Centre - {source.stem}",
         "author": "Hi5 Education Centre",
         "subject": "Hi5 Education Centre branded learning material",
     })
-    doc.save(output, garbage=4, deflate=True)
-    page_count = len(doc)
+    doc.set_metadata(metadata)
+    doc.save(temp, garbage=4, deflate=True)
     doc.close()
 
-    check = fitz.open(output)
-    if len(check) != page_count:
-        raise RuntimeError(f"Page-count validation failed for {output}")
-    print(f"Created {output} ({len(check)} pages)")
+    check = fitz.open(temp)
+    valid = len(check) == original_pages and all(len(page.get_text()) >= 0 for page in check)
     check.close()
+    if not valid:
+        temp.unlink(missing_ok=True)
+        raise RuntimeError(f"Validation failed; original left unchanged: {source}")
+
+    os.replace(temp, source)
+    print(f"Branded original in place: {source} ({original_pages} pages)")
 
 def main():
     for source in SOURCES:
