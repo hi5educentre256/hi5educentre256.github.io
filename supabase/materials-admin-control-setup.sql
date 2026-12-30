@@ -49,6 +49,8 @@ as $$
 declare
   v_user_id uuid;
   v_email text;
+  v_is_already_active boolean := false;
+  v_active_count integer := 0;
 begin
   if not coalesce(public.is_admin(), false) then
     raise exception 'Only the Hi5 owner can manage materials administrators.';
@@ -72,25 +74,40 @@ begin
     raise exception 'The owner account cannot be added as a materials-only administrator.';
   end if;
 
-  if p_action = 'approve' then
-    insert into public.hi5_material_admins(user_id, email, is_active)
-    values (v_user_id, v_email, true)
-    on conflict (user_id) do update
-      set email = excluded.email, is_active = true;
-    return 'Materials administrator approved and activated.';
+  if p_action in ('approve', 'reactivate') then
+    -- Serialise approvals/reactivations so two simultaneous requests cannot exceed four.
+    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('hi5_material_admin_active_limit'));
+    select coalesce(bool_or(a.is_active), false) into v_is_already_active
+    from public.hi5_material_admins a
+    where a.user_id = v_user_id;
+    select count(*) into v_active_count
+    from public.hi5_material_admins a
+    where a.is_active = true;
+
+    if not v_is_already_active and v_active_count >= 4 then
+      raise exception 'The limit of four active materials administrators has been reached. Pause or remove an existing assistant before approving another.';
+    end if;
+
+    if p_action = 'approve' then
+      insert into public.hi5_material_admins(user_id, email, is_active)
+      values (v_user_id, v_email, true)
+      on conflict (user_id) do update
+        set email = excluded.email, is_active = true;
+      return 'Materials administrator approved and activated.';
+    else
+      update public.hi5_material_admins
+      set is_active = true, email = v_email
+      where user_id = v_user_id;
+      if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
+      return 'Materials administrator access reactivated.';
+    end if;
   elsif p_action = 'pause' then
     update public.hi5_material_admins
     set is_active = false, email = v_email
     where user_id = v_user_id;
     if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
     return 'Materials administrator paused. Further materials access is blocked.';
-  elsif p_action = 'reactivate' then
-    update public.hi5_material_admins
-    set is_active = true, email = v_email
-    where user_id = v_user_id;
-    if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
-    return 'Materials administrator access reactivated.';
-  elsif p_action = 'remove' then
+    elsif p_action = 'remove' then
     delete from public.hi5_material_admins where user_id = v_user_id;
     if not found then raise exception 'This email is not registered as a materials administrator.'; end if;
     return 'Materials administrator permission removed.';
