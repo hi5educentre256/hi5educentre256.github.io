@@ -79,6 +79,27 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     <div id="resetPasswordNotice" class="notice" role="status"></div>
   </section>
 
+
+  <section id="materialProfileView" class="panel login-wrap hidden">
+    <div class="eyebrow">MATERIALS ADMINISTRATOR REGISTRATION</div>
+    <h2>Complete your profile</h2>
+    <p>Enter your details for the Hi5 Education Centre materials administrator register.</p>
+    <form id="materialProfileForm">
+      <div class="field"><label for="materialAdminFullName">Full name</label><input id="materialAdminFullName" maxlength="120" autocomplete="name" required></div>
+      <div class="field"><label for="materialAdminPhone">Phone number (optional)</label><input id="materialAdminPhone" maxlength="40" autocomplete="tel" type="tel"></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Submit profile for approval</button>
+    </form>
+    <div id="materialProfileNotice" class="notice" role="status"></div>
+  </section>
+
+  <section id="materialPendingView" class="panel login-wrap hidden">
+    <div class="eyebrow">PROFILE RECEIVED</div>
+    <h2>Awaiting owner approval</h2>
+    <p>Your profile has been submitted. Hi5 will review it before enabling Learning Materials access. You can sign out safely.</p>
+    <button id="pendingSignOutBtn" class="btn btn-quiet" type="button">Sign out</button>
+    <div id="materialPendingNotice" class="notice" role="status"></div>
+  </section>
+
   <section id="dashboardView" class="hidden">
     <div class="intro"><div class="eyebrow">HI5 MANAGEMENT</div><h1>Welcome to your dashboard</h1><p>Manage website updates and learning services from one place.</p></div>
     <div class="dashboard-grid">
@@ -151,6 +172,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
             <button id="inviteMaterialAdminBtn" class="btn btn-primary" type="submit">Send invitation / approve existing user</button>
             <div id="adminsNotice" class="notice" role="status"></div>
           </form>
+          <div style="margin-top:20px"><h3 style="color:var(--navy);font-size:15px">Profiles awaiting approval</h3><div id="pendingMaterialProfiles" class="list"><div class="empty">Loading profiles…</div></div></div>
           <div style="margin-top:20px"><h3 style="color:var(--navy);font-size:15px">Registered assistants</h3><div id="materialsAdminsList" class="list"><div class="empty">Loading administrator accounts…</div></div></div>
         </div>
         <div id="tvPage" class="hidden">
@@ -270,7 +292,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let radioItems = [];
   let websiteSettings = {};
   let currentAdminRole = "owner";
-  let isPasswordRecovery = /type=(recovery|invite)/i.test(window.location.hash);
+  let isPasswordRecovery = /type=(recovery|invite|signup)/i.test(window.location.hash);
 
   function showNotice(id, message, type) {
     const el = $(id);
@@ -285,22 +307,35 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   function setLoggedIn(isLoggedIn) {
     $("loginView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery);
     $("resetPasswordView").classList.toggle("hidden", isLoggedIn || !isPasswordRecovery);
-    $("dashboardView").classList.toggle("hidden", !isLoggedIn);
+    $("materialProfileView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5NeedsProfile);\n    $("materialPendingView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5ProfilePending);\n    $("dashboardView").classList.toggle("hidden", !isLoggedIn);
     $("logoutBtn").classList.toggle("hidden", !isLoggedIn);
   }
   async function verifyAdmin() {
     if (isPasswordRecovery) { setLoggedIn(false); return false; }
     const { data: { session } } = await client.auth.getSession();
     if (!session) { setLoggedIn(false); return false; }
-    const { data: materialAllowed, error: materialError } = await client.rpc("is_material_admin");
-    if (materialError || materialAllowed !== true) {
-      await client.auth.signOut();
-      setLoggedIn(false);
-      showNotice("loginNotice", "This account is not authorised to use the Hi5 administrator dashboard.", "error");
-      return false;
-    }
     const { data: ownerAllowed, error: ownerError } = await client.rpc("is_admin");
-    currentAdminRole = !ownerError && ownerAllowed === true ? "owner" : "materials";
+    if (!ownerError && ownerAllowed === true) {
+      currentAdminRole = "owner";
+    } else {
+      const { data: profile } = await client.from("hi5_material_admin_profiles").select("full_name,phone").eq("user_id",session.user.id).maybeSingle();
+      const { data: materialAllowed } = await client.rpc("is_material_admin");
+      if (materialAllowed !== true) {
+        if (!profile) {
+          window.__hi5NeedsProfile = true;
+          window.__hi5ProfilePending = false;
+          setLoggedIn(false);
+          return false;
+        }
+        window.__hi5NeedsProfile = false;
+        window.__hi5ProfilePending = true;
+        setLoggedIn(false);
+        return false;
+      }
+      currentAdminRole = "materials";
+    }
+    window.__hi5NeedsProfile = false;
+    window.__hi5ProfilePending = false;
     setLoggedIn(true);
     document.querySelectorAll(".nav-btn").forEach(button => {
       button.classList.toggle("hidden", currentAdminRole !== "owner" && button.dataset.page !== "materials");
@@ -368,13 +403,46 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
       showNotice("resetPasswordNotice", error.message, "error");
       return;
     }
-    await client.auth.signOut();
     isPasswordRecovery = false;
     window.history.replaceState({}, document.title, window.location.pathname);
     $("newPassword").value = "";
     $("confirmNewPassword").value = "";
+    const { data: { user } } = await client.auth.getUser();
+    const { data: ownerAllowed } = await client.rpc("is_admin");
+    if (user && ownerAllowed !== true) {
+      const { data: profile } = await client.from("hi5_material_admin_profiles").select("user_id").eq("user_id",user.id).maybeSingle();
+      if (!profile) {
+        window.__hi5NeedsProfile = true;
+        setLoggedIn(false);
+        return;
+      }
+    }
+    await client.auth.signOut();
     setLoggedIn(false);
     showNotice("loginNotice", "Your password has been updated. Sign in using your new password.", "success");
+  });
+
+
+  $("materialProfileForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const {data:{user}} = await client.auth.getUser();
+    if (!user) { showNotice("materialProfileNotice","Your invitation session has expired. Please sign in again.","error"); return; }
+    const fullName = $("materialAdminFullName").value.trim();
+    if (fullName.length < 2) { showNotice("materialProfileNotice","Please enter your full name.","error"); return; }
+    const button = $("materialProfileForm").querySelector('button[type="submit"]');
+    button.disabled = true; button.textContent = "Submitting…";
+    const {error} = await client.from("hi5_material_admin_profiles").upsert({
+      user_id:user.id, full_name:fullName, phone:$("materialAdminPhone").value.trim() || null, updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    button.disabled = false; button.textContent = "Submit profile for approval";
+    if (error) { showNotice("materialProfileNotice",error.message,"error"); return; }
+    window.__hi5NeedsProfile = false; window.__hi5ProfilePending = true;
+    setLoggedIn(false);
+  });
+  $("pendingSignOutBtn").addEventListener("click", async () => {
+    await client.auth.signOut();
+    window.__hi5ProfilePending = false;
+    setLoggedIn(false);
   });
 
   $("togglePasswordVisibility").addEventListener("click", () => {
@@ -1034,6 +1102,33 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
       await loadMaterialAdmins();
     }));
   }
+
+  async function loadPendingMaterialProfiles() {
+    const list = $("pendingMaterialProfiles");
+    const {data:profiles,error} = await client.from("hi5_material_admin_profiles").select("user_id,full_name,phone,created_at").order("created_at",{ascending:false});
+    if (error) { list.innerHTML = '<div class="empty">Could not load profiles: '+escapeHtml(error.message)+'</div>'; return; }
+    const {data:active,error:activeError} = await client.from("hi5_material_admins").select("user_id,is_active");
+    if (activeError) { list.innerHTML = '<div class="empty">Could not check approvals: '+escapeHtml(activeError.message)+'</div>'; return; }
+    const approved = new Set((active || []).filter(x=>x.is_active).map(x=>x.user_id));
+    const pending = (profiles || []).filter(x=>!approved.has(x.user_id));
+    if (!pending.length) { list.innerHTML = '<div class="empty">No profiles awaiting approval.</div>'; return; }
+    list.innerHTML = pending.map(item => '<article class="announcement"><div class="announcement-top"><div><h4>'+escapeHtml(item.full_name)+'</h4><p>'+escapeHtml(item.phone || "No phone number supplied")+'</p><small>'+escapeHtml(item.user_id)+'</small></div><span class="pill draft">Pending</span></div><div class="actions"><button class="btn btn-primary" type="button" data-profile-approve="'+escapeHtml(item.user_id)+'">Approve access</button></div></article>').join("");
+    list.querySelectorAll("[data-profile-approve]").forEach(button => button.addEventListener("click", async () => {
+      const profile = pending.find(x=>x.user_id===button.dataset.profileApprove);
+      if (!profile) return;
+      if (!confirm("Approve "+profile.full_name+" for Learning Materials access?")) return;
+      button.disabled=true;
+      const {data:userRow,error:userError}=await client.from("hi5_material_admin_profiles").select("user_id").eq("user_id",profile.user_id).maybeSingle();
+      if(userError || !userRow) { showNotice("adminsNotice",userError?.message || "Profile not found.","error"); button.disabled=false; return; }
+      const {data:authEmail,error:emailError}=await client.rpc("get_hi5_profile_email",{p_user_id:profile.user_id});
+      if(emailError || !authEmail) { showNotice("adminsNotice","Could not retrieve the person's email. Please refresh and try again.","error"); button.disabled=false; return; }
+      const {data:result,error}=await client.rpc("manage_hi5_material_admin",{p_email:authEmail,p_action:"approve"});
+      if(error) { showNotice("adminsNotice",error.message,"error"); button.disabled=false; return; }
+      showNotice("adminsNotice",result || "Access approved.","success");
+      await loadMaterialAdmins(); await loadPendingMaterialProfiles();
+    }));
+  }
+
   $("addMaterialAdminForm").addEventListener("submit",async event => {
     event.preventDefault();
     clearNotice("adminsNotice");
@@ -1078,7 +1173,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     $("onlinePage").classList.toggle("hidden", !isOnline);
     $("websiteSettingsPage").classList.toggle("hidden", !isSettings);
     if (isMaterials) refreshMaterials();
-    if (isAdmins && currentAdminRole === "owner") loadMaterialAdmins();
+    if (isAdmins && currentAdminRole === "owner") { loadMaterialAdmins(); loadPendingMaterialProfiles(); }
     if (isTV) loadTV();
     if (isRadio) loadRadio();
     if (isCalendar) loadCalendar();
