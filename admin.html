@@ -378,10 +378,23 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     button.disabled = false;
     button.textContent = "Forgot password?";
     if (error) {
-      showNotice("loginNotice", error.message, "error");
+      const message = String(error.message || "");
+      if (/rate limit|too many requests|over_email_send_rate_limit/i.test(message)) {
+        showNotice("loginNotice", "Supabase has temporarily limited password-reset emails. Do not press Forgot password again. Wait for the email limit to reset, or ask the Hi5 owner to configure custom SMTP for reliable recovery emails.", "error");
+        button.disabled = true;
+        button.textContent = "Recovery temporarily limited";
+        window.setTimeout(() => {
+          button.disabled = false;
+          button.textContent = "Forgot password?";
+        }, 60000);
+      } else {
+        showNotice("loginNotice", message, "error");
+        button.disabled = false;
+        button.textContent = "Forgot password?";
+      }
       return;
     }
-    showNotice("loginNotice", "If this email belongs to a Hi5 account, a password-recovery email has been sent. Check your inbox and spam folder, then open its link on this device.", "success");
+    showNotice("loginNotice", "Recovery email requested. Check your inbox and spam folder. Open the newest recovery email only once, and complete the password update on this device.", "success");
   });
 
   $("resetPasswordForm").addEventListener("submit", async event => {
