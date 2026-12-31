@@ -167,9 +167,9 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
           <div class="content-head"><div><h2>Materials administrators</h2><p>Approve assistants and control their access to learning-material uploads.</p></div><button id="refreshAdminsBtn" class="btn btn-quiet" type="button">Refresh</button></div>
           <form id="addMaterialAdminForm" class="panel" style="padding:17px;box-shadow:none;max-width:620px">
             <h3 style="margin:0;color:var(--navy);font-size:15px">Invite a materials administrator</h3>
-            <p class="upload-help">Enter the person's email. Hi5 will send an invitation link to create their account and grant access only to Learning Materials. Existing Supabase users can also be approved here.</p>
+            <p class="upload-help">Enter the person's email. New users receive an invitation to create an account. Existing users receive a secure sign-in link without changing their password. Everyone must complete a profile and wait for your approval before accessing Learning Materials.</p>
             <div class="field"><label for="newMaterialAdminEmail">Assistant email</label><input id="newMaterialAdminEmail" type="email" required placeholder="assistant@example.com"></div>
-            <button id="inviteMaterialAdminBtn" class="btn btn-primary" type="submit">Send invitation / approve existing user</button>
+            <button id="inviteMaterialAdminBtn" class="btn btn-primary" type="submit">Send invitation</button>
             <div id="adminsNotice" class="notice" role="status"></div>
           </form>
           <div style="margin-top:20px"><h3 style="color:var(--navy);font-size:15px">Profiles awaiting approval</h3><div id="pendingMaterialProfiles" class="list"><div class="empty">Loading profiles…</div></div></div>
@@ -297,7 +297,8 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let radioItems = [];
   let websiteSettings = {};
   let currentAdminRole = "owner";
-  let isPasswordRecovery = Boolean(authCode || tokenHash) || /^(recovery|invite|signup)$/i.test(callbackType || "") || /type=(recovery|invite|signup)/i.test(window.location.hash + "&" + window.location.search);
+  const isExistingAccessLink = callbackUrl.searchParams.get("hi5_existing") === "1";
+  let isPasswordRecovery = !isExistingAccessLink && (Boolean(authCode || tokenHash) || /^(recovery|invite|signup)$/i.test(callbackType || "") || /type=(recovery|invite|signup)/i.test(window.location.hash + "&" + window.location.search));
   const authCallbackPromise = (async () => {
     if (authCode) {
       const { error } = await client.auth.exchangeCodeForSession(authCode);
@@ -1181,12 +1182,12 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
         throw new Error(message);
       }
       $("addMaterialAdminForm").reset();
-      showNotice("adminsNotice",data?.message || "Invitation processed successfully. The account has materials-only access.", "success");
+      showNotice("adminsNotice",data?.message || "Invitation link sent. Profile completion and owner approval are required before access.", "success");
       await loadMaterialAdmins();
     } catch(error) {
       showNotice("adminsNotice",error.message || "Could not process this administrator.", "error");
     } finally {
-      button.disabled = false; button.textContent = "Send invitation / approve existing user";
+      button.disabled = false; button.textContent = "Send invitation";
     }
   });
   $("refreshAdminsBtn").addEventListener("click",loadMaterialAdmins);
