@@ -270,7 +270,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let radioItems = [];
   let websiteSettings = {};
   let currentAdminRole = "owner";
-  let isPasswordRecovery = window.location.hash.includes("type=recovery");
+  let isPasswordRecovery = /type=(recovery|invite)/i.test(window.location.hash);
 
   function showNotice(id, message, type) {
     const el = $(id);
@@ -351,6 +351,11 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     }
     if (password !== $("confirmNewPassword").value) {
       showNotice("resetPasswordNotice", "The passwords do not match. Please try again.", "error");
+      return;
+    }
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) {
+      showNotice("resetPasswordNotice", "This invitation link is not active or has expired. Please ask the Hi5 owner to send a fresh invitation.", "error");
       return;
     }
     const button = $("resetPasswordForm").querySelector('button[type="submit"]');
