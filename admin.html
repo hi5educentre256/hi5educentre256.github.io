@@ -285,6 +285,12 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   const SUPABASE_URL = "https://xybmowujsqqewkkmtrjr.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_456brBGxRIFlKzipZdrtDQ_fbSkV92e";
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const authCode = new URLSearchParams(window.location.search).get("code");
+  if (authCode) {
+    client.auth.exchangeCodeForSession(authCode).catch(error => {
+      console.error("Hi5 invitation authentication failed:", error);
+    });
+  }
   const $ = id => document.getElementById(id);
   let announcements = [];
   let tvItems = [];
@@ -307,7 +313,9 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   function setLoggedIn(isLoggedIn) {
     $("loginView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery);
     $("resetPasswordView").classList.toggle("hidden", isLoggedIn || !isPasswordRecovery);
-    $("materialProfileView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5NeedsProfile);\n    $("materialPendingView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5ProfilePending);\n    $("dashboardView").classList.toggle("hidden", !isLoggedIn);
+    $("materialProfileView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5NeedsProfile);
+    $("materialPendingView").classList.toggle("hidden", isLoggedIn || isPasswordRecovery || !window.__hi5ProfilePending);
+    $("dashboardView").classList.toggle("hidden", !isLoggedIn);
     $("logoutBtn").classList.toggle("hidden", !isLoggedIn);
   }
   async function verifyAdmin() {
