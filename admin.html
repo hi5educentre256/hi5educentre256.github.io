@@ -298,7 +298,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let radioItems = [];
   let websiteSettings = {};
   let currentAdminRole = "owner";
-  let isPasswordRecovery = /type=(recovery|invite|signup)/i.test(window.location.hash);
+  let isPasswordRecovery = Boolean(authCode) || /type=(recovery|invite|signup)/i.test(window.location.hash);
 
   function showNotice(id, message, type) {
     const el = $(id);
