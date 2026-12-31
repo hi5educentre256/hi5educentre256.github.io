@@ -1074,7 +1074,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   async function loadMaterialAdmins() {
     const list = $("materialsAdminsList");
     list.innerHTML = '<div class="empty">Loading administrator accounts…</div>';
-    const {data,error} = await client.from("hi5_material_admins").select("email,is_active,created_at").order("created_at",{ascending:false});
+    const {data,error} = await client.from("hi5_material_admins").select("user_id,email,is_active,created_at").order("created_at",{ascending:false});
     if(error) {
       list.innerHTML = '<div class="empty">Could not load administrators: '+escapeHtml(error.message)+'</div>';
       return;
@@ -1083,10 +1083,19 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
       list.innerHTML = '<div class="empty">No materials administrators have been approved yet.</div>';
       return;
     }
+    const {data:profiles,error:profileError} = await client.from("hi5_material_admin_profiles").select("user_id,full_name,phone");
+    if(profileError) {
+      list.innerHTML = '<div class="empty">Could not load administrator profiles: '+escapeHtml(profileError.message)+'</div>';
+      return;
+    }
+    const profileMap = new Map((profiles || []).map(p=>[p.user_id,p]));
     list.innerHTML = data.map(item => {
       const email = escapeHtml(item.email || "Email unavailable");
+      const profile = profileMap.get(item.user_id);
+      const displayName = escapeHtml(profile?.full_name || "Name not supplied");
+      const phone = profile?.phone ? ' · '+escapeHtml(profile.phone) : '';
       const active = item.is_active === true;
-      return '<article class="announcement"><div class="announcement-top"><div><h4>'+email+'</h4><p>Materials uploading access</p></div><span class="pill '+(active?'live':'draft')+'">'+(active?'Active':'Paused')+'</span></div><div class="actions">'+
+      return '<article class="announcement"><div class="announcement-top"><div><h4>'+displayName+'</h4><p>'+email+phone+'</p></div><span class="pill '+(active?'live':'draft')+'">'+(active?'Active':'Paused')+'</span></div><div class="actions">'+
         (active?'<button class="btn btn-quiet" type="button" data-admin-action="pause" data-admin-email="'+email+'">Pause access</button>':'<button class="btn btn-primary" type="button" data-admin-action="reactivate" data-admin-email="'+email+'">Reactivate</button>')+
         '<button class="btn btn-danger" type="button" data-admin-action="remove" data-admin-email="'+email+'">Disapprove / Remove access</button></div></article>';
     }).join("");
@@ -1100,9 +1109,9 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
       if(rpcError) { showNotice("adminsNotice",rpcError.message,"error"); button.disabled=false; return; }
       showNotice("adminsNotice",data || "Administrator access updated.","success");
       await loadMaterialAdmins();
+      await loadPendingMaterialProfiles();
     }));
   }
-
   async function loadPendingMaterialProfiles() {
     const list = $("pendingMaterialProfiles");
     const {data:profiles,error} = await client.from("hi5_material_admin_profiles").select("user_id,full_name,phone,created_at").order("created_at",{ascending:false});
