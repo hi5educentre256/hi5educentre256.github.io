@@ -1041,7 +1041,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     const button = $("inviteMaterialAdminBtn");
     button.disabled = true; button.textContent = "Processing invitation…";
     try {
-      const {data,error} = await client.functions.invoke("invite-material-admin",{body:{email}});
+      const {data,error} = await client.functions.invoke("bright-service",{body:{email}});
       if(error) {
         let message = error.message || "The invitation could not be sent.";
         try { const detail = await error.context?.json?.(); if(detail?.error) message = detail.error; } catch (_) {}
