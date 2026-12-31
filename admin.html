@@ -1135,7 +1135,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   }
   async function loadPendingMaterialProfiles() {
     const list = $("pendingMaterialProfiles");
-    const {data:profiles,error} = await client.from("hi5_material_admin_profiles").select("user_id,full_name,phone,created_at").order("created_at",{ascending:false});
+    const {data:profiles,error} = await client.from("hi5_material_admin_profiles").select("user_id,full_name,phone,submitted_at").order("submitted_at",{ascending:false});
     if (error) { list.innerHTML = '<div class="empty">Could not load profiles: '+escapeHtml(error.message)+'</div>'; return; }
     const {data:active,error:activeError} = await client.from("hi5_material_admins").select("user_id,is_active");
     if (activeError) { list.innerHTML = '<div class="empty">Could not check approvals: '+escapeHtml(activeError.message)+'</div>'; return; }
