@@ -373,7 +373,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     button.disabled = true;
     button.textContent = "Sending recovery email…";
     const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + window.location.pathname
+      redirectTo: "https://hi5educentre256.github.io/admin.html"
     });
     button.disabled = false;
     button.textContent = "Forgot password?";
