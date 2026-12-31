@@ -285,12 +285,11 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   const SUPABASE_URL = "https://xybmowujsqqewkkmtrjr.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_456brBGxRIFlKzipZdrtDQ_fbSkV92e";
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const authCode = new URLSearchParams(window.location.search).get("code");
-  if (authCode) {
-    client.auth.exchangeCodeForSession(authCode).catch(error => {
-      console.error("Hi5 invitation authentication failed:", error);
-    });
-  }
+  const callbackUrl = new URL(window.location.href);
+  const callbackHash = new URLSearchParams(callbackUrl.hash.replace(/^#/, ""));
+  const authCode = callbackUrl.searchParams.get("code");
+  const callbackType = callbackUrl.searchParams.get("type") || callbackHash.get("type");
+  const tokenHash = callbackUrl.searchParams.get("token_hash") || callbackHash.get("token_hash");
   const $ = id => document.getElementById(id);
   let announcements = [];
   let tvItems = [];
@@ -298,7 +297,16 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
   let radioItems = [];
   let websiteSettings = {};
   let currentAdminRole = "owner";
-  let isPasswordRecovery = Boolean(authCode) || /type=(recovery|invite|signup)/i.test(window.location.hash);
+  let isPasswordRecovery = Boolean(authCode || tokenHash) || /^(recovery|invite|signup)$/i.test(callbackType || "") || /type=(recovery|invite|signup)/i.test(window.location.hash + "&" + window.location.search);
+  const authCallbackPromise = (async () => {
+    if (authCode) {
+      const { error } = await client.auth.exchangeCodeForSession(authCode);
+      if (error) console.error("Hi5 authentication callback failed:", error.message);
+    } else if (tokenHash && callbackType) {
+      const { error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: callbackType });
+      if (error) console.error("Hi5 email verification callback failed:", error.message);
+    }
+  })();
 
   function showNotice(id, message, type) {
     const el = $(id);
@@ -1218,7 +1226,10 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}
     }
     if (!session && !isPasswordRecovery) setLoggedIn(false);
   });
-  verifyAdmin();
+  authCallbackPromise.then(() => verifyAdmin()).catch(error => {
+    console.error("Hi5 authentication initialisation failed:", error);
+    setLoggedIn(false);
+  });
 })();
 </script>
 </body>
